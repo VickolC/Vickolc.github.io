@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación con Certificado · Tu Empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green-dark:#27314A;--green:#4F46E5;--green-light:#818CF8;--green-tint:#EEF0FB;--fire:#0D9488;--fire-dark:#0F766E;--fire-tint:#E6F4F2;--ban:#B23A2E;--ban-tint:#FBEAE8;--ink:#1E2433;--muted:#5A6377;--line:#DDE2EC;--paper:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--green-tint);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+  .app{width:100%;max-width:720px;padding:52px 16px 48px}
+  .intbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--green);color:#fff;text-align:center;padding:8px 16px;font-size:12.5px;font-weight:700}
+  .intbar small{font-weight:500;opacity:.9}
+  header{background:var(--green-dark);border-radius:18px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+  header::after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:var(--green);opacity:.45}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-light);margin-bottom:6px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(23px,4vw,31px);line-height:1.08;position:relative;z-index:1}
+  .sub{margin-top:8px;font-size:13.5px;color:#C8CEE6;position:relative;z-index:1;max-width:560px}
+  .card{background:var(--paper);border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(39,49,74,.07);margin-bottom:14px}
+  .card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800;color:var(--green-dark);margin-bottom:8px}
+  .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .input{width:100%;border:1.6px solid var(--line);border-radius:12px;padding:13px 15px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+  .input:focus{outline:none;border-color:var(--green)}
+  .btn{border:none;border-radius:12px;background:var(--green-dark);color:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;padding:14px 24px;cursor:pointer;transition:background .15s ease}
+  .btn:hover{background:var(--green)}
+  .btn:disabled{background:#C3C9DC;cursor:default}
+  .btn-ghost{background:#fff;border:1.6px solid var(--line);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green-dark)}
+  .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12px;font-weight:600;color:var(--muted)}
+  .prog-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .prog-fill{height:100%;background:var(--green);border-radius:999px;transition:width .3s ease}
+  .qtext{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:14px}
+  .opt{display:block;width:100%;text-align:left;border:1.6px solid var(--line);border-radius:12px;background:#fff;padding:13px 15px;margin-top:9px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .13s ease;line-height:1.4}
+  .opt:hover{border-color:var(--green);background:var(--green-tint)}
+  .big-score{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:46px;color:var(--green-dark);line-height:1}
+  .badge{display:inline-block;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;margin-top:8px}
+  .badge.ok{background:var(--fire-tint);color:var(--fire-dark)}
+  .badge.no{background:var(--ban-tint);color:var(--ban)}
+  /* Certificado */
+  .cert{border:3px solid var(--green);border-radius:16px;padding:34px 30px;text-align:center;background:#fff;position:relative}
+  .cert::before{content:"";position:absolute;inset:8px;border:1px solid var(--green-light);border-radius:10px;pointer-events:none}
+  .cert .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  .cert .ttl{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:var(--green-dark);margin:12px 0 4px}
+  .cert .intro{font-size:13px;color:var(--muted)}
+  .cert .name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;color:var(--ink);margin:14px 0;border-bottom:2px solid var(--green-tint);display:inline-block;padding:0 20px 8px}
+  .cert .detail{font-size:13.5px;color:var(--ink);line-height:1.6;max-width:420px;margin:0 auto}
+  .cert .foot{display:flex;justify-content:space-between;margin-top:26px;font-size:12px;color:var(--muted)}
+  .cert .foot b{color:var(--green-dark);display:block;font-size:13px}
+  footer{margin-top:18px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+  @media print{
+    body{background:#fff}
+    .intbar,header,footer,.noprint{display:none!important}
+    .app{padding:0;max-width:100%}
+    .card{box-shadow:none;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="intbar"><span>✦ PLANTILLA DE DEMOSTRACIÓN</span> &nbsp;<small>Preguntas de ejemplo · editables.</small></div>
+<div class="app">
+  <header class="noprint">
+    <div class="kicker">Tu Empresa · Capacitación</div>
+    <h1>Evaluación con certificado</h1>
+    <p class="sub">Respondé la evaluación y, si aprobás, obtené tu certificado con tu nombre, listo para descargar.</p>
+  </header>
+  <div id="screen"></div>
+  <footer>Plantilla de demostración · Tu Empresa. Preguntas y certificado de ejemplo.</footer>
+</div>
+
+<script>
+const PASS = 70;
+const Q = [
+  { q:"¿Cuál es la mejor forma de empezar una conversación con un cliente?",
+    opts:["Preguntar directamente qué quiere comprar","Saludar, presentarte con tu nombre y preguntar en qué podés ayudar","Esperar a que el cliente hable primero"], a:1 },
+  { q:"Si no sabés la respuesta a una consulta, lo mejor es:",
+    opts:["Inventar una respuesta para no quedar mal","Decir que lo vas a averiguar y dar un tiempo concreto de respuesta","Derivar al cliente sin explicar"], a:1 },
+  { q:"Ante un cliente molesto, conviene:",
+    opts:["Escuchar sin interrumpir y mostrar que entendés antes de proponer una solución","Explicarle de entrada por qué no tiene razón","Cortar la conversación para evitar el conflicto"], a:0 },
+  { q:"¿Qué conviene confirmar antes de cerrar una venta?",
+    opts:["Que el cliente tenga apuro","Que el cliente entendió qué incluye y cuál es el precio final","Nada, cuanto antes se cierre mejor"], a:1 },
+  { q:"Al terminar una conversación, una buena práctica es:",
+    opts:["Cortar rápido para atender al siguiente","Resumir lo acordado y dejar claro el próximo paso","Pedir que te puntúen la atención"], a:1 },
+];
+
+let nombre = "", idx = 0, score = 0;
+const S = document.getElementById('screen');
+
+function startScreen(){
+  S.innerHTML = '<div class="card"><h3>Antes de empezar</h3>'
+    + '<div class="lbl">Tu nombre y apellido</div>'
+    + '<input class="input" id="nm" placeholder="Ej. María González" value="'+nombre.replace(/"/g,'&quot;')+'">'
+    + '<p style="font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5">Son '+Q.length+' preguntas. Necesitás al menos '+PASS+'% para aprobar y recibir el certificado.</p>'
+    + '<div class="row"><button class="btn" id="go" disabled>Comenzar evaluación</button></div></div>';
+  const nm = document.getElementById('nm'), go = document.getElementById('go');
+  function chk(){ go.disabled = nm.value.trim().length < 2; }
+  nm.addEventListener('input', chk); chk();
+  go.onclick = function(){ nombre = nm.value.trim(); idx=0; score=0; question(); };
+}
+
+function answer(i){ if(i===Q[idx].a) score++; if(idx<Q.length-1){ idx++; question(); } else result(); }
+
+function result(){
+  const pct = Math.round(score/Q.length*100);
+  const passed = pct >= PASS;
+  let html = '<div class="card noprint" style="text-align:center">'
+    + '<div class="kicker" style="color:var(--green)">Resultado</div>'
+    + '<div class="big-score">'+pct+'%</div>'
+    + '<div class="badge '+(passed?'ok':'no')+'">'+(passed?'APROBADO':'NO APROBADO')+'</div>'
+    + '<p style="font-size:14px;color:var(--muted);margin-top:10px">Respondiste bien '+score+' de '+Q.length+'.</p>';
+  if(!passed) html += '<div class="row" style="justify-content:center"><button class="btn" onclick="question(0)">Reintentar</button></div>';
+  html += '</div>';
+  if(passed){
+    const fecha = new Date().toLocaleDateString('es-AR', {day:'numeric', month:'long', year:'numeric'});
+    html += '<div class="card" id="cert-wrap"><div class="cert" id="cert">'
+      + '<div class="brand">Tu Empresa</div>'
+      + '<div class="ttl">Certificado de aprobación</div>'
+      + '<div class="intro">Se certifica que</div>'
+      + '<div class="name">'+escapeHtml(nombre)+'</div>'
+      + '<div class="detail">completó y aprobó la capacitación <b>Atención al cliente</b> de Tu Empresa, con una calificación de <b>'+pct+'%</b>.</div>'
+      + '<div class="foot"><span><b>'+fecha+'</b>Fecha de emisión</span><span style="text-align:right"><b>Tu Empresa</b>Equipo de capacitación</span></div>'
+      + '</div></div>'
+      + '<div class="row noprint" style="justify-content:center"><button class="btn" onclick="window.print()">Descargar certificado</button><button class="btn btn-ghost" onclick="startScreen()">Hacer de nuevo</button></div>';
+  }
+  S.innerHTML = html;
+}
+function question(reset){ if(reset===0){ idx=0; score=0; } const c=Q[idx];
+  const pct=Math.round(idx/Q.length*100);
+  let html='<div class="prog"><span>Pregunta '+(idx+1)+' de '+Q.length+'</span><div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div></div>';
+  html+='<div class="card"><div class="qtext">'+c.q+'</div>';
+  c.opts.forEach(function(o,i){ html+='<button class="opt" onclick="answer('+i+')">'+o+'</button>'; });
+  html+='</div>'; S.innerHTML=html;
+}
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+startScreen();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Interactivo · Tu Empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green-dark:#27314A;--green:#4F46E5;--green-light:#818CF8;--green-tint:#EEF0FB;--fire:#0D9488;--fire-dark:#0F766E;--fire-tint:#E6F4F2;--ban:#B23A2E;--ban-tint:#FBEAE8;--ink:#1E2433;--muted:#5A6377;--line:#DDE2EC;--paper:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--green-tint);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+  .app{width:100%;max-width:720px;padding:52px 16px 48px}
+  .intbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--green);color:#fff;text-align:center;padding:8px 16px;font-size:12.5px;font-weight:700}
+  .intbar small{font-weight:500;opacity:.9}
+  header{background:var(--green-dark);border-radius:18px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+  header::after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:var(--green);opacity:.45}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-light);margin-bottom:6px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(23px,4vw,31px);line-height:1.08;position:relative;z-index:1}
+  .sub{margin-top:8px;font-size:13.5px;color:#C8CEE6;position:relative;z-index:1;max-width:560px}
+  .pbox{background:var(--paper);border-radius:16px;padding:18px 22px;box-shadow:0 2px 10px rgba(39,49,74,.07);margin-bottom:14px;display:flex;align-items:center;gap:16px}
+  .ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(var(--green) calc(var(--p)*1%), var(--line) 0);display:flex;align-items:center;justify-content:center}
+  .ring span{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:var(--green-dark)}
+  .pbox .ptxt b{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;color:var(--green-dark)}
+  .pbox .ptxt p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .card{background:var(--paper);border-radius:16px;padding:16px 20px 18px;box-shadow:0 2px 10px rgba(39,49,74,.07);margin-bottom:14px;transition:box-shadow .3s ease}
+  .card.celebrate{box-shadow:0 0 0 2px var(--fire),0 6px 24px rgba(13,148,136,.25)}
+  .sec-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .sec-title{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--green-dark);outline:none;border-radius:6px;padding:1px 4px}
+  .sec-title:focus{background:var(--green-tint)}
+  .sec-badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);background:var(--green-tint);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .sec-badge.full{background:var(--fire-tint);color:var(--fire-dark)}
+  .ph{font-size:12px;color:var(--muted);margin-bottom:12px;padding-left:4px}
+  .item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1.6px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;transition:all .13s ease}
+  .item.done{border-color:var(--green);background:var(--green-tint)}
+  .box{width:22px;height:22px;border-radius:7px;border:2px solid #C3C9DC;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:2px;cursor:pointer;transition:all .13s ease}
+  .item.done .box{background:var(--green);border-color:var(--green)}
+  .itbody{flex:1;min-width:0}
+  .ittext{display:block;font-size:14px;font-weight:500;color:var(--ink);line-height:1.4;outline:none;border-radius:6px;padding:2px 4px;word-break:break-word}
+  .ittext:focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .item.done .ittext{color:var(--muted);text-decoration:line-through}
+  .itnote{margin-top:7px}
+  .itnote textarea{width:100%;border:1.4px solid var(--line);border-radius:9px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:12.5px;color:var(--ink);resize:vertical;min-height:40px;background:#FcFdFF}
+  .itnote textarea:focus{outline:none;border-color:var(--green)}
+  .itnote.hidden{display:none}
+  .itctrls{display:flex;gap:2px;flex:none;margin-top:1px}
+  .ic{width:26px;height:26px;border:none;background:transparent;border-radius:7px;cursor:pointer;color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .12s ease}
+  .ic:hover{background:var(--green-tint);color:var(--green-dark)}
+  .ic.del:hover{background:var(--ban-tint);color:var(--ban)}
+  .ic.on{background:var(--green-tint);color:var(--green-dark)}
+  .add-item{border:1.5px dashed var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:9px;width:100%;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .13s ease;margin-top:2px}
+  .add-item:hover{border-color:var(--green);color:var(--green-dark)}
+  .bar{display:flex;gap:10px;justify-content:center;margin-top:8px}
+  .btn-ghost{border:1.6px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:11px 18px;cursor:pointer}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green-dark)}
+  .btn-ghost.danger:hover{border-color:var(--ban);color:var(--ban)}
+  footer{margin-top:18px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--green-dark);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(39,49,74,.3);opacity:0;transition:all .3s ease;z-index:61;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<div class="intbar"><span>✦ PLANTILLA DE DEMOSTRACIÓN</span> &nbsp;<small>Editá textos, sumá notas, reordená y marcá. Se guarda en este navegador.</small></div>
+<div class="app">
+  <header>
+    <div class="kicker">Tu Empresa · Inducción</div>
+    <h1>Tu primer camino en Tu Empresa</h1>
+    <p class="sub">Seguí los pasos a tu ritmo. Podés editar cada texto, agregar notas, reordenar y marcar lo hecho. Tu progreso queda guardado.</p>
+  </header>
+
+  <div class="pbox">
+    <div class="ring" id="ring"><span id="ringtxt">0%</span></div>
+    <div class="ptxt"><b id="pcount">0 de 0 completados</b><p id="pmsg">¡Arrancá cuando quieras!</p></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="bar">
+    <button class="btn-ghost" onclick="addSection()">+ Agregar sección</button>
+    <button class="btn-ghost danger" onclick="resetAll()">Reiniciar todo</button>
+  </div>
+  <footer>Plantilla de demostración · Tu Empresa. Contenido de ejemplo, totalmente editable.</footer>
+</div>
+
+<script>
+const KEY = "tuempresa_onboarding_demo_v2";
+let uid = 1;
+function nid(){ return "x"+(uid++); }
+
+const DEFAULT = [
+  { id:nid(), title:"Primer día", sub:"Lo esencial para arrancar", items:[
+    {id:nid(), text:"Leer la bienvenida y conocer la misión de Tu Empresa", done:false, note:"", open:false},
+    {id:nid(), text:"Configurar el correo y las herramientas de trabajo", done:false, note:"", open:false},
+    {id:nid(), text:"Videollamada de presentación con tu referente", done:false, note:"", open:false},
+    {id:nid(), text:"Recorrer el organigrama y saber a quién consultar", done:false, note:"", open:false},
+  ]},
+  { id:nid(), title:"Primera semana", sub:"Entrar en tema", items:[
+    {id:nid(), text:"Completar el curso introductorio de producto", done:false, note:"", open:false},
+    {id:nid(), text:"Leer el manual de estilo y tono de la marca", done:false, note:"", open:false},
+    {id:nid(), text:"Observar dos reuniones o llamadas reales del equipo", done:false, note:"", open:false},
+    {id:nid(), text:"Cargar tus primeras tareas en el tablero", done:false, note:"", open:false},
+  ]},
+  { id:nid(), title:"Primer mes", sub:"Tomar vuelo", items:[
+    {id:nid(), text:"Llevar adelante tu primer caso de punta a punta", done:false, note:"", open:false},
+    {id:nid(), text:"Recibir feedback de tu referente y ajustar", done:false, note:"", open:false},
+    {id:nid(), text:"Conocer a las otras áreas con las que trabajás", done:false, note:"", open:false},
+    {id:nid(), text:"Definir tus objetivos para el próximo trimestre", done:false, note:"", open:false},
+  ]},
+];
+
+let data;
+try { data = JSON.parse(localStorage.getItem(KEY)); } catch(e){ data = null; }
+if(!data || !Array.isArray(data) || !data.length){ data = DEFAULT; }
+// recalcular uid para que no choque con ids guardados
+(function(){ let mx=0; data.forEach(function(s){ var m=/^x(\d+)$/.exec(s.id||''); if(m) mx=Math.max(mx,+m[1]);
+  s.items.forEach(function(i){ var mm=/^x(\d+)$/.exec(i.id||''); if(mm) mx=Math.max(mx,+mm[1]); }); }); if(mx>=uid) uid=mx+1; })();
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function render(focusId){
+  let html = "";
+  data.forEach(function(sec,si){
+    const total = sec.items.length;
+    const done = sec.items.filter(function(i){return i.done;}).length;
+    const full = total>0 && done===total;
+    html += '<div class="card" id="card-'+sec.id+'">';
+    html += '<div class="sec-head"><span class="sec-title" contenteditable="true" data-si="'+si+'" data-field="title">'+esc(sec.title)+'</span>'
+          + '<span class="sec-badge'+(full?' full':'')+'">'+done+'/'+total+(full?' ✓':'')+'</span></div>';
+    html += '<div class="ph" contenteditable="true" data-si="'+si+'" data-field="sub">'+esc(sec.sub)+'</div>';
+    sec.items.forEach(function(it,ii){
+      html += '<div class="item'+(it.done?' done':'')+'">'
+        + '<button class="box" onclick="toggle('+si+','+ii+')">'+(it.done?'✓':'')+'</button>'
+        + '<div class="itbody">'
+        + '<span class="ittext" contenteditable="true" data-si="'+si+'" data-ii="'+ii+'" data-field="text" id="t-'+it.id+'">'+esc(it.text)+'</span>'
+        + '<div class="itnote'+(it.open?'':' hidden')+'"><textarea placeholder="Nota (opcional)..." oninput="setNote('+si+','+ii+',this.value)">'+esc(it.note||'')+'</textarea></div>'
+        + '</div>'
+        + '<div class="itctrls">'
+        + '<button class="ic'+(it.open||it.note?' on':'')+'" title="Nota" onclick="toggleNote('+si+','+ii+')">🗒</button>'
+        + '<button class="ic" title="Subir" onclick="move('+si+','+ii+',-1)">↑</button>'
+        + '<button class="ic" title="Bajar" onclick="move('+si+','+ii+',1)">↓</button>'
+        + '<button class="ic del" title="Eliminar" onclick="del('+si+','+ii+')">×</button>'
+        + '</div></div>';
+    });
+    html += '<button class="add-item" onclick="addItem('+si+')">+ Agregar paso</button>';
+    html += '</div>';
+  });
+  document.getElementById('list').innerHTML = html;
+  bindEditables();
+  updateProgress();
+  if(focusId){ const el=document.getElementById('t-'+focusId); if(el){ el.focus(); placeCaretEnd(el); } }
+}
+
+function bindEditables(){
+  document.querySelectorAll('[contenteditable]').forEach(function(el){
+    el.addEventListener('blur', function(){
+      const si=+el.dataset.si, f=el.dataset.field;
+      const val=el.textContent.trim();
+      if(f==='title') data[si].title=val||'Sección';
+      else if(f==='sub') data[si].sub=val;
+      else if(f==='text'){ const ii=+el.dataset.ii; data[si].items[ii].text=val; }
+      save();
+    });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter' && el.classList.contains('ittext')){ e.preventDefault(); el.blur(); } });
+  });
+}
+function placeCaretEnd(el){ const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+function toggle(si,ii){
+  const sec=data[si];
+  const wasFull = sec.items.length>0 && sec.items.every(function(i){return i.done;});
+  sec.items[ii].done = !sec.items[ii].done;
+  save();
+  const nowFull = sec.items.length>0 && sec.items.every(function(i){return i.done;});
+  render();
+  if(nowFull && !wasFull){ celebrate(sec); }
+}
+function setNote(si,ii,v){ data[si].items[ii].note=v; save(); }
+function toggleNote(si,ii){ data[si].items[ii].open=!data[si].items[ii].open; save(); render(); }
+function move(si,ii,d){ const arr=data[si].items; const j=ii+d; if(j<0||j>=arr.length) return; const t=arr[ii];arr[ii]=arr[j];arr[j]=t; save(); render(); }
+function del(si,ii){ data[si].items.splice(ii,1); save(); render(); }
+function addItem(si){ const it={id:nid(),text:"Nuevo paso",done:false,note:"",open:false}; data[si].items.push(it); save(); render(it.id); }
+function addSection(){ data.push({id:nid(),title:"Nueva sección",sub:"Descripción",items:[{id:nid(),text:"Nuevo paso",done:false,note:"",open:false}]}); save(); render(); }
+function resetAll(){ try{localStorage.removeItem(KEY);}catch(e){} uid=1; data=JSON.parse(JSON.stringify(DEFAULT)); /* reasignar ids */ data.forEach(function(s){ s.id=nid(); s.items.forEach(function(i){ i.id=nid(); i.done=false; i.note=""; i.open=false; }); }); save(); render(); }
+
+function updateProgress(){
+  const all=[]; data.forEach(function(s){ s.items.forEach(function(i){ all.push(i); }); });
+  const done=all.filter(function(i){return i.done;}).length;
+  const pct= all.length? Math.round(done/all.length*100) : 0;
+  const ring=document.getElementById('ring'); ring.style.setProperty('--p',pct);
+  document.getElementById('ringtxt').textContent=pct+"%";
+  document.getElementById('pcount').textContent=done+" de "+all.length+" completados";
+  const msg= pct===100&&all.length ? "¡Terminaste toda tu inducción! 🎉" : pct>=50 ? "¡Vas muy bien, seguí así!" : pct>0 ? "Buen comienzo, paso a paso." : "¡Arrancá cuando quieras!";
+  document.getElementById('pmsg').textContent=msg;
+}
+
+/* ---------- Animación de día completo ---------- */
+function celebrate(sec){
+  toast("¡Completaste "+sec.title+"! 🎉");
+  const card=document.getElementById('card-'+sec.id);
+  if(card){ card.classList.add('celebrate'); setTimeout(function(){ card.classList.remove('celebrate'); },1400); }
+  confetti();
+}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove('show'); },2400); }
+
+const cv=document.getElementById('fx'), cx=cv.getContext('2d');
+function fit(){ cv.width=innerWidth; cv.height=innerHeight; }
+fit(); addEventListener('resize',fit);
+let parts=[], raf=null;
+function confetti(){
+  const cols=['#4F46E5','#818CF8','#0D9488','#F59E0B','#EC4899','#27314A'];
+  for(let i=0;i<90;i++){ parts.push({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:(Math.random()-.9)*14,g:.35+Math.random()*.2,a:1,s:4+Math.random()*5,c:cols[(Math.random()*cols.length)|0],rot:Math.random()*6.28,vr:(Math.random()-.5)*.3}); }
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(function(p){ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.a-=.012; p.rot+=p.vr;
+    cx.save(); cx.globalAlpha=Math.max(0,p.a); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.6); cx.restore(); });
+  parts=parts.filter(function(p){return p.a>0 && p.y<cv.height+40;});
+  if(parts.length) raf=requestAnimationFrame(tick); else { cx.clearRect(0,0,cv.width,cv.height); raf=null; }
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0;font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Lab personal | Juegos y relatos de Vickol Coria</title>
+<meta name="description" content="Juegos publicados en Google Play y relatos de Vickol Coria: suspenso, narrativa infantil y más.">
+<link rel="canonical" href="https://vickol.com.ar/lab.html">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vickol Lab">
+<meta property="og:title" content="Vickol Lab | Herramientas interactivas, capacitación y contenidos">
+<meta property="og:description" content="Herramientas interactivas para ventas y capacitación —cotizadores, simuladores, evaluaciones, onboarding— más redacción y corrección en castellano.">
+<meta property="og:url" content="https://vickol.com.ar/">
+<meta property="og:image" content="https://vickol.com.ar/assets/og-vickol-lab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vickol Lab | Herramientas interactivas, capacitación y contenidos">
+<meta name="twitter:description" content="Herramientas interactivas para ventas y capacitación, más redacción y corrección en castellano.">
+<meta name="twitter:image" content="https://vickol.com.ar/assets/og-vickol-lab.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Figtree:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap">
+<style>
+  /* Estudio Vickol — oscuro cinematográfico, 3D + tinta. Serif=voz literaria, script=tinta, sans=cuerpo. Single-theme (dark) intencional */
+  :root{
+    --bg:#090B12; --bg-2:#0D1019; --panel:#12161F; --panel-2:#171C28;
+    --fg:#E8EAF2; --muted:#A6ADC2; --faint:#767C93;
+    --line:rgba(232,234,242,.09);
+    --accent:#8AA2FF; --accent-2:#5FD6C4; --accent-warm:#E7B57A;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --script:"Caveat","Segoe Script",cursive;
+    --body:"Figtree",system-ui,-apple-system,sans-serif;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.7;font-weight:300;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9500;opacity:.05;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:color-mix(in srgb,var(--accent) 40%,transparent);color:#fff}
+
+  .wrap{max-width:1100px;margin-inline:auto;
+    padding-left:max(26px,env(safe-area-inset-left,0px));
+    padding-right:max(26px,env(safe-area-inset-right,0px))}
+  section[id]{scroll-margin-top:40px}
+
+  /* cursor light */
+  .cursorlight{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%);
+    pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;will-change:transform}
+
+  /* ---------- LOADER / PORTAL ---------- */
+  #loader{position:fixed;inset:0;z-index:9000;background:var(--bg);display:grid;place-items:center;overflow:hidden;transition:opacity 1s ease}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);
+    width:8px;height:8px;opacity:0;animation:ring 2.4s cubic-bezier(.2,.7,.2,1) forwards .25s}
+  #loader .ring.b{border-color:color-mix(in srgb,var(--accent-2) 55%,transparent);animation-delay:.45s}
+  @keyframes ring{0%{opacity:.5;width:8px;height:8px}100%{opacity:0;width:150vmax;height:150vmax}}
+  #loader .word{font-family:var(--script);font-weight:700;font-size:clamp(64px,13vw,150px);color:var(--fg);
+    opacity:0;filter:blur(10px);transform:translateY(12px);animation:inkin 1.4s cubic-bezier(.2,.7,.2,1) forwards .35s;position:relative}
+  #loader .word em{color:var(--accent);font-style:normal}
+  @keyframes inkin{to{opacity:1;filter:blur(0);transform:none}}
+  @media (prefers-reduced-motion:reduce){#loader{display:none}}
+
+  /* ---------- INK NAV ---------- */
+  .inknav{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center;gap:12px;height:56vh;max-height:460px}
+  .inknav svg{height:100%;width:26px;overflow:visible}
+  .inknav .ink-base{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+  .inknav .ink-fill{fill:none;stroke:url(#ig);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 60%,transparent))}
+  .inknav .nib{fill:var(--accent);filter:drop-shadow(0 0 8px var(--accent))}
+  .inknav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+  .inknav li{display:flex}
+  .inknav a{font-family:var(--script);font-size:19px;color:var(--faint);line-height:1;transition:color .3s ease,transform .3s ease;transform-origin:left}
+  .inknav a:hover{color:var(--muted)}
+  .inknav a.on{color:var(--fg);transform:scale(1.12)}
+  @media (max-width:860px){.inknav{display:none}}
+  /* el menú de tinta (fijo a la derecha) no debe tapar el contenido en escritorio */
+  @media (min-width:861px) and (max-width:1340px){
+    #casos .wrap,#juegos .wrap,#piezas .wrap,#contacto .wrap{padding-right:120px}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+    padding-block:7rem 5rem}
+  #bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(60% 60% at 50% 42%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),
+    radial-gradient(40% 50% at 82% 80%,color-mix(in srgb,var(--accent-2) 8%,transparent),transparent 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{font-family:var(--script);font-size:24px;color:var(--accent-2)}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,66px);line-height:1.04;letter-spacing:-.02em;margin:.6rem 0 0;text-wrap:balance;max-width:16ch}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .sub{max-width:52ch;margin:1.8rem 0 0;font-size:clamp(15px,2vw,18px);color:var(--muted);font-weight:300}
+  .hero .ctas{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;margin-top:2.4rem}
+  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:var(--faint);font-size:12px;
+    letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+  .scrollcue i{width:1px;height:36px;background:linear-gradient(var(--accent),transparent);display:block;animation:cue 2s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.3;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+
+  .btn{position:relative;display:inline-flex;align-items:center;gap:.55em;font-family:var(--body);font-weight:500;font-size:15px;
+    padding:.95em 1.8em;border-radius:999px;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease}
+  .btn-fill{color:#0a0c14;background:linear-gradient(110deg,var(--accent),var(--accent-2));
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent),0 12px 34px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .btn-fill:hover{transform:translateY(-3px)}
+  .btn-fill .arrow{transition:transform .25s ease}
+  .btn-fill:hover .arrow{transform:translateX(5px)}
+  .btn-fill::after{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg)}
+  .btn-fill:hover::after{animation:shine .8s ease}
+  @keyframes shine{to{left:160%}}
+  .link{position:relative;font-weight:500;font-size:15px;color:var(--fg);padding-bottom:4px}
+  .link::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--accent);
+    transform:scaleX(.2);transform-origin:left;transition:transform .3s ease}
+  .link:hover::after{transform:scaleX(1)}
+  .link .arrow{transition:transform .25s ease;display:inline-block}
+  .link:hover .arrow{transform:translateX(4px)}
+
+  /* ---------- REVEAL / PARALLAX ---------- */
+  .js .reveal{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;padding-block:7rem}
+  .kicker{font-family:var(--script);font-size:22px;color:var(--accent-2);margin:0 0 .2rem}
+  .h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5vw,54px);letter-spacing:-.02em;margin:0;line-height:1.02}
+  .h2 em{font-style:italic;color:var(--accent)}
+  .lead{max-width:46ch;color:var(--muted);margin:1.2rem 0 0;font-weight:300}
+
+  .manifiesto{text-align:center}
+  .manifiesto p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(24px,4.4vw,46px);
+    line-height:1.3;max-width:20ch;margin:0 auto;letter-spacing:-.01em}
+  .manifiesto .em{color:var(--accent);font-style:normal}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .servicios{max-width:760px;margin:3.2rem auto 0;text-align:left}
+  .manifiesto .servicios h2{font-family:var(--serif);font-weight:400;font-style:normal;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em;margin:0 0 1.1rem;color:var(--fg)}
+  .manifiesto .servicios p{font-family:var(--body);font-style:normal;font-size:16px;line-height:1.75;color:#C8CCDC;font-weight:300;margin:0 0 1rem;max-width:none}
+  .manifiesto .servicios p:last-child{margin-bottom:0}
+  .servicios strong{color:var(--fg);font-weight:500}
+
+  /* case studies */
+  .cases{display:flex;flex-direction:column;gap:2rem;margin-top:3rem}
+  .case{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;
+    background:var(--panel);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  .case:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .case:nth-child(even){grid-template-columns:1fr 1fr}
+  .case-media{position:relative;min-height:260px;overflow:hidden}
+  .case-media .orb{position:absolute;inset:0;background:conic-gradient(from 160deg,var(--accent),var(--accent-2),var(--accent-warm),var(--accent));
+    filter:blur(2px);opacity:.9;animation:spin 26s linear infinite}
+  .case-media::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 0% 0%,transparent,var(--panel) 72%)}
+  .case:nth-child(even) .case-media{order:2}
+  .case:nth-child(even) .case-media::after{background:radial-gradient(130% 100% at 100% 0%,transparent,var(--panel) 72%)}
+  @keyframes spin{to{transform:rotate(360deg) scale(1.4)}}
+  .case-body{padding:2.4rem 2.2rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem;min-width:0}
+  .case .tag{font-family:var(--script);font-size:18px;color:var(--accent-2)}
+  .case h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,34px);margin:0;letter-spacing:-.01em}
+  .case p{margin:0;color:var(--muted);font-size:14.5px;font-weight:300}
+  .case .go{margin-top:.6rem;color:var(--fg);font-weight:500;font-size:14px}
+  .case .go .arrow{display:inline-block;transition:transform .25s ease;color:var(--accent)}
+  .case:hover .go .arrow{transform:translateX(6px)}
+  @media (max-width:720px){.case,.case:nth-child(even){grid-template-columns:1fr}.case:nth-child(even) .case-media{order:0}.case-media{min-height:180px}}
+
+  /* games */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.6rem;margin-top:3rem}
+  .gcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+  .gcard:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 38%,transparent);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+  .gbanner{position:relative;aspect-ratio:1024/500;overflow:hidden;background:#0b0d14}
+  .gbanner img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .gcard:hover .gbanner img{transform:scale(1.04)}
+  .gmeta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 1.25rem}
+  .gmeta h3{margin:0;font-family:var(--serif);font-weight:400;font-size:19px}
+  .gmeta .gk{font-size:12.5px;color:var(--muted);font-weight:300}
+  .play{flex:none;display:inline-flex;align-items:center;gap:.5em;background:var(--panel-2);border:1px solid var(--line);
+    color:var(--fg);font-weight:500;font-size:12.5px;padding:.55em 1em;border-radius:999px;transition:border-color .25s ease;white-space:nowrap}
+  .gcard:hover .play{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+  .play svg{width:12px;height:12px;color:var(--accent)}
+
+  /* books */
+  .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem;margin-top:3rem}
+  .book{display:block;perspective:1500px;cursor:pointer;width:100%;background:none;border:none;padding:0;margin:0;text-align:inherit;color:inherit;font:inherit}
+  .book-inner{position:relative;width:100%;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.15,.2,1)}
+  .book:hover .book-inner,.book:focus-visible .book-inner,.book.flip .book-inner{transform:rotateY(180deg)}
+  .book:focus-visible{outline:none}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+  .front{padding:0;color:#fff;background:var(--panel-2)}
+  .front img{width:100%;height:100%;object-fit:cover;display:block}
+  .front .hint{position:absolute;right:.7rem;bottom:.7rem;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(9,11,18,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-size:12px;opacity:.85}
+  .back{transform:rotateY(180deg);background:var(--panel-2);border:1px solid var(--line);padding:1.5rem;justify-content:center;align-items:center;text-align:center;gap:.7rem}
+  .back .genre{font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+  .back blockquote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:17px;line-height:1.5;margin:0}
+  .back .ej{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .book-note{background:var(--panel);border:1px dashed var(--line);border-radius:14px;aspect-ratio:2/3;display:flex;flex-direction:column;
+    justify-content:center;gap:.6rem;padding:1.5rem}
+  .book-note b{font-family:var(--serif);font-weight:400;font-size:21px}
+  .book-note span{font-size:13px;color:var(--muted);font-weight:300}
+  .book-note a{margin-top:.3rem;color:var(--accent);font-weight:500;font-size:13px}
+
+  /* reader modal */
+  .modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px}
+  .modal-bg{position:absolute;inset:0;background:rgba(5,7,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .modal-card{position:relative;z-index:1;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:22px;
+    background:var(--panel);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:pop .4s cubic-bezier(.2,.9,.3,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-x{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(10,12,20,.5);color:var(--fg);cursor:pointer;font-size:14px;line-height:1}
+  .modal-x:hover{border-color:var(--accent)}
+  .modal-body{padding:2.6rem 2rem 2.2rem}
+  .r-genre{font-family:var(--script);font-size:19px;color:var(--accent-2)}
+  .r-title{font-family:var(--serif);font-weight:400;font-size:clamp(23px,4vw,31px);margin:.1rem 0;letter-spacing:-.01em;line-height:1.1}
+  .r-au{font-family:var(--script);font-size:19px;color:var(--muted);margin-bottom:1.2rem}
+  .r-frag{font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.65;color:var(--fg);margin:0}
+  .r-frag p{margin:0 0 1rem}
+  .r-frag p:last-child{margin-bottom:0}
+  .r-frag .sub{font-style:italic;color:var(--muted);font-size:14px;margin:0 0 .5rem}
+  .r-note{margin-top:1.4rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+
+  /* contacto */
+  .contact{position:relative;text-align:center;border-radius:30px;overflow:hidden;padding:5rem 2rem;border:1px solid var(--line);
+    background:radial-gradient(70% 120% at 50% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),var(--panel)}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,6vw,60px);margin:0;letter-spacing:-.02em}
+  .contact h2 em{font-style:italic;color:var(--accent)}
+  .contact .sub{color:var(--muted);max-width:44ch;margin:1.2rem auto 0;font-weight:300}
+  .contact .ctas{display:flex;gap:1.4rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:2.2rem}
+  .cmeta{display:flex;gap:1.6rem 2.4rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem;font-size:13px;color:var(--muted)}
+  .cmeta b{display:block;color:var(--faint);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem;font-weight:500}
+  .copy{background:none;border:none;color:var(--fg);font:inherit;font-weight:500;cursor:pointer;padding:0}
+  .copy small{color:var(--accent);font-size:11px;margin-left:.4em}
+
+  footer{padding-block:3rem;text-align:center;color:var(--faint);font-size:13px;font-weight:300}
+  footer .fb{font-family:var(--script);font-size:26px;color:var(--fg)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .book-inner{transition:transform .3s ease}
+    #bg{display:none}
+  }
+  .eyebrow,.kicker{font-family:var(--body);font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2)}
+  .labhead{padding-block:6rem 1rem}
+  .labhead h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,60px);margin:.6rem 0 0;letter-spacing:-.02em}
+  .labhead h1 em{font-style:italic;color:var(--accent)}
+  .labhead p{color:var(--muted);max-width:52ch}
+  .volver{display:inline-block;margin-bottom:1.6rem;color:var(--muted);font-size:14px}
+  .volver:hover{color:var(--fg)}
+  section{padding-block:4rem}
+</style>
+</head>
+<body>
+
+<div class="cursorlight" aria-hidden="true"></div>
+
+
+<header class="labhead">
+  <div class="wrap">
+    <a class="volver" href="./">← Volver a Vickol Lab</a>
+    <div class="eyebrow">Lab personal</div>
+    <h1>Lo que hago <em>por gusto</em>.</h1>
+    <p>Juegos que publiqué en Google Play y relatos de mi costado de autora. Si buscás herramientas para tu equipo, <a href="./" style="color:var(--accent)">están acá</a>.</p>
+  </div>
+</header>
+
+<main>
+  <section id="juegos">
+    <div class="wrap">
+      <div class="reveal"><p class="kicker">juegos</p><h2 class="h2">Hechos para <em>jugar</em>.</h2>
+        <p class="lead">Mis juegos publicados en Google Play. Tocá cualquiera para descargarlo.</p></div>
+      <div class="grid">
+        <a class="gcard reveal" href="https://play.google.com/store/apps/details?id=com.vickol.gemelos&pcampaignid=web_share">
+          <div class="gbanner"><img src="assets/gemelos.webp" alt="Gemelos — Sudoku + Nonograma" loading="lazy"></div>
+          <div class="gmeta"><div><h3>Gemelos</h3><div class="gk">Sudoku + Nonograma · pura lógica</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l16-9.5z"/></svg> Google Play</span></div>
+        </a>
+        <a class="gcard reveal d1" href="https://play.google.com/store/apps/details?id=com.vickol.vocablo&pcampaignid=web_share">
+          <div class="gbanner"><img src="assets/vocablo.webp" alt="Vocablo — tres juegos de palabras" loading="lazy"></div>
+          <div class="gmeta"><div><h3>Vocablo</h3><div class="gk">Tres juegos de palabras · +25.000 palabras</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l16-9.5z"/></svg> Google Play</span></div>
+        </a>
+        <a class="gcard reveal d2" href="https://play.google.com/store/apps/details?id=com.victoriacoria.tarotegipciopro&pcampaignid=web_share">
+          <div class="gbanner"><img src="assets/tarot.webp" alt="Tarot Egipcio Pro — 78 arcanos" loading="lazy"></div>
+          <div class="gmeta"><div><h3>Tarot Egipcio Pro</h3><div class="gk">78 arcanos · lecturas personalizadas</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l16-9.5z"/></svg> Google Play</span></div>
+        </a>
+        <a class="gcard reveal d3" href="https://play.google.com/store/apps/details?id=com.vickolplay.flachazo&pcampaignid=web_share">
+          <div class="gbanner"><img src="assets/flechazo.webp" alt="Flechazo — sacá todas las flechas" loading="lazy"></div>
+          <div class="gmeta"><div><h3>Flechazo</h3><div class="gk">Sacá todas las flechas sin que choquen</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l16-9.5z"/></svg> Google Play</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="piezas">
+    <div class="wrap">
+      <div class="reveal"><p class="kicker">piezas literarias</p><h2 class="h2">Palabras que <em>quedan</em>.</h2>
+        <p class="lead">Seis obras, de la narrativa infantil al suspenso. Pasá el mouse por una tapa: se da vuelta y muestra un adelanto. Hacé clic para leer el fragmento completo, sin salir de la página.</p></div>
+      <div class="books">
+        <button class="book reveal" type="button" data-id="cov-1">
+          <h3 class="sr-only">La señora del baño — Vickol Coria</h3>
+          <div class="book-inner">
+            <div class="face front"><img src="assets/cov-senora.webp" alt="Tapa de La señora del baño, de Vickol Coria" loading="lazy"><span class="hint">↻</span></div>
+            <div class="face back"><div class="genre">suspenso</div><blockquote>«Porque ella seguía ahí. Nunca se fue.»</blockquote><div class="ej">leer más →</div></div>
+          </div>
+        </button>
+        <button class="book reveal d1" type="button" data-id="cov-2">
+          <h3 class="sr-only">Macho — Vickol Coria</h3>
+          <div class="book-inner">
+            <div class="face front"><img src="assets/cov-macho.webp" alt="Tapa de Macho, de Vickol Coria" loading="lazy"><span class="hint">↻</span></div>
+            <div class="face back"><div class="genre">relato</div><blockquote>«Que nada se escape», se repetía, sin darse cuenta de que movía los labios.</blockquote><div class="ej">leer más →</div></div>
+          </div>
+        </button>
+        <button class="book reveal d2" type="button" data-id="cov-3">
+          <h3 class="sr-only">Martina y el misterio de la ventana de abajo — Vickol Coria</h3>
+          <div class="book-inner">
+            <div class="face front"><img src="assets/cov-martina-ventana.webp" alt="Tapa de Martina y el misterio de la ventana de abajo, de Vickol Coria" loading="lazy"><span class="hint">↻</span></div>
+            <div class="face back"><div class="genre">infantil</div><blockquote>«En el mundo de Martina todo brillaba.»</blockquote><div class="ej">leer más →</div></div>
+          </div>
+        </button>
+        <button class="book reveal" type="button" data-id="cov-4">
+          <h3 class="sr-only">Martina y el misterio de la puerta entre los grados — Vickol Coria</h3>
+          <div class="book-inner">
+            <div class="face front"><img src="assets/cov-martina-puerta.webp" alt="Tapa de Martina y el misterio de la puerta entre los grados, de Vickol Coria" loading="lazy"><span class="hint">↻</span></div>
+            <div class="face back"><div class="genre">infantil</div><blockquote>«Te espero del otro lado de la puerta.»</blockquote><div class="ej">leer más →</div></div>
+          </div>
+        </button>
+        <button class="book reveal d1" type="button" data-id="cov-5">
+          <h3 class="sr-only">La baldosa roja — Vickol Coria</h3>
+          <div class="book-inner">
+            <div class="face front"><img src="assets/cov-baldosa.webp" alt="Tapa de La baldosa roja, de Vickol Coria" loading="lazy"><span class="hint">↻</span></div>
+            <div class="face back"><div class="genre">relato</div><blockquote>«Estaba parada, sola, roja, imposible, esperándome.»</blockquote><div class="ej">leer más →</div></div>
+          </div>
+        </button>
+        <button class="book reveal d2" type="button" data-id="cov-6">
+          <h3 class="sr-only">La misma frecuencia — Vickol Coria</h3>
+          <div class="book-inner">
+            <div class="face front"><img src="assets/cov-frecuencia.webp" alt="Tapa de La misma frecuencia, de Vickol Coria" loading="lazy"><span class="hint">↻</span></div>
+            <div class="face back"><div class="genre">relato</div><blockquote>«La noche caía sobre la Plaza de Mayo como cae la ceniza sobre algo que ya se quemó.»</blockquote><div class="ej">leer más →</div></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+<div class="modal" id="reader" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Fragmento literario">
+    <button class="modal-x" type="button" data-close aria-label="Cerrar">✕</button>
+    <div class="modal-body">
+      <div class="r-genre" id="r-genre"></div>
+      <h3 class="r-title" id="r-title"></h3>
+      <div class="r-au">Vickol Coria</div>
+      <div class="r-frag" id="r-frag"></div>
+      <div class="r-note">Fragmento</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fb">Vickol Lab</div>
+    <div><a href="./">Herramientas para equipos comerciales →</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  /* ---- loader ---- */
+  var loader = document.getElementById("loader");
+  function closeLoader(){ if(loader){ loader.classList.add("done"); setTimeout(function(){ if(loader) loader.remove(); },1100); } }
+  if(reduce){ if(loader) loader.remove(); } else { setTimeout(closeLoader, 2300); window.addEventListener("load",function(){ setTimeout(closeLoader,2300); }); }
+
+  /* ---- cursor light ---- */
+  var cl = document.querySelector(".cursorlight"), hasFine = window.matchMedia("(pointer:fine)").matches;
+  var mx = window.innerWidth/2, my = window.innerHeight/2, cx = mx, cy = my, pmx=0, pmy=0;
+  if(cl && hasFine && !reduce){
+    window.addEventListener("pointermove",function(e){ mx=e.clientX; my=e.clientY; cl.style.opacity=1;
+      pmx=(e.clientX/window.innerWidth-.5); pmy=(e.clientY/window.innerHeight-.5); });
+  }
+
+  /* ---- ink nav ---- */
+  var nav = document.querySelector(".inknav");
+  var base = nav && nav.querySelector(".ink-base"), fill = nav && nav.querySelector(".ink-fill"), nib = nav && nav.querySelector(".nib");
+  var links = nav ? Array.prototype.slice.call(nav.querySelectorAll("a")) : [];
+  var secs = ["top","casos","juegos","piezas","contacto"];
+  var activeIdx = 0, nibY = 6, nibTarget = 6, bend = 0, bendT = 0, fillLen = 0;
+  var fillTotal = fill ? fill.getTotalLength() : 388;
+  if(fill){ fill.style.strokeDasharray = fillTotal; fill.style.strokeDashoffset = fillTotal; }
+  function pathD(b){ return "M13 6 Q "+(13+b)+" 200 13 394"; }
+
+  function currentSection(){
+    var mid = window.scrollY + window.innerHeight*0.42, idx=0;
+    for(var i=0;i<secs.length;i++){ var el=document.getElementById(secs[i]); if(el && el.offsetTop<=mid) idx=i; }
+    return idx;
+  }
+  function setActive(i){
+    if(i===activeIdx) return; activeIdx=i;
+    links.forEach(function(a,k){ a.classList.toggle("on", k===i); });
+    nibTarget = 6 + (388)*(i/(secs.length-1));
+  }
+
+  /* ---- reveal ---- */
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }); },{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); }
+
+  /* ---- books: hover gira; click abre el lector con el fragmento completo ---- */
+  var BOOKS = {
+    "cov-1": { img:"assets/cov-senora.webp", genre:"suspenso", title:"La señora del baño", frag:[
+      "Porque ella seguía ahí. Nunca se fue. Eso ya lo dije y lo voy a repetir todas las veces que haga falta, porque es la médula de todo: la tregua no era una ausencia. Era una mirada que yo había aprendido a bancarme, nada más. Un arreglo de convivencia, de esos que se firman sin firmar. La Señora seguía en el fondo, en su cuadrado de oscuridad, y de a poco, con esa parte de mí que nunca se apaga del todo, fui notando que su quietud no era paz. Era espera. Y era, cada vez más, estudio. Me estudiaba. Con una paciencia y una minucia de entomóloga que, cuando por fin la entendí, me volvió a sacar el sueño.",
+      "Lo notaba en detalles chiquitos que fui juntando sin querer, como quien junta monedas en un frasco. Al pasar frente al baño con el mate, sentía que me seguía con la cabeza, y no como se mira a un extraño de paso, sino como se sigue con la mirada a alguien conocido del que una espera algo: un gesto, una palabra, una confirmación. Cuando Jazmín y yo nos abrazábamos en el pasillo, o nos dábamos un beso camino a la pieza, sentía la mirada ponerse densa, incómoda, con una textura nueva que me costaba nombrar y que se parecía —lo pensé una vez y me dio culpa pensarlo— a la incomodidad de una tía vieja a la que algo no le cierra pero que no se anima, todavía, a decirlo en la mesa. Y en el baño, sobre todo, frente al espejo, era donde más fuerte la sentía. Parada atrás de mí, en un reflejo que el espejo no reflejaba, buscándome algo en la cara. Comparándome con alguien. Midiéndome contra un recuerdo que yo no compartía."
+    ]},
+    "cov-2": { img:"assets/cov-macho.webp", genre:"relato", title:"Macho", frag:[
+      "«Que nada se escape», se repetía, sin darse cuenta de que movía los labios. «Aguantá. Falta poco. Aguantá vos y aguanto yo.»",
+      "No habría sabido decir a quién le hablaba. A la traba del baúl, capaz. A lo que llevaba adentro, que no se atrevía ni a nombrar, ni siquiera ahí, solo, en la cabina caliente de un auto en el medio de la nada, porque nombrarlo lo hacía real y Roberto ya tenía suficiente realidad encima para lo que le quedaba de tarde. Prefería el pronombre. Prefería «eso». Eso que no podía dejar que se escapara. Eso que había cambiado todo. Eso por lo que se había pintado la cara temblando frente a un espejo, hacía cuántas horas ya, en otra vida, y después había llorado hasta correrse el maquillaje que con tanto cuidado se había puesto.",
+      "El estómago le rugió y le dio una arcada al mismo tiempo, esa mezcla fea de hambre y de angustia que no sabe uno si se cura comiendo o vomitando. Tenía la boca seca, pastosa. Necesitaba parar. No quería, pero necesitaba, que son dos cosas que en la vida casi nunca coinciden y que a los setenta ya coinciden todavía menos."
+    ]},
+    "cov-3": { img:"assets/cov-martina-ventana.webp", genre:"infantil", title:"Martina y el misterio de la ventana de abajo", frag:[
+      "En el mundo de Martina todo brillaba. Brillaba la pantalla del celular de mamá cuando sonaba a la mañana, brillaba el smart tv del living con dibujos que ella ya no miraba, brillaba la tablet de su hermano Benja, que jugaba al Roblox hasta que se le acababa la batería. Había wifi, había mensajes de voz de tres minutos, había grupos de familia con doscientos stickers de buen día. Había de todo lo que se enchufa y se apaga.",
+      "Pero Martina tenía diez años y una cosa que no se enchufaba: una libreta de tapa dura, con una banda elástica que hacía «plop» cuando la soltabas. En la primera página, con letra grande y prolija, decía: MARTINA — DETECTIVE. Y abajo, más chiquito: «No se toca. En serio. Benja, es en serio».",
+      "Porque Martina era la detective del colegio. La única, la oficial, la que resolvía los casos de verdad.",
+      "Su método era antiguo, de esos que no necesitan cargador. Una lupa que había sido de su abuelo. Un lápiz negro afilado con sacapuntas, nada de birome. Y tres preguntas que se hacía siempre, en voz bajita, para que nadie la escuchara pensar:",
+      "—¿Qué desapareció? ¿Cuándo desapareció? ¿Y quién estaba cerca cuando desapareció?",
+      "Con esas tres preguntas, Martina había resuelto casos famosos. El caso de la birome que escribía con purpurina y volvió a aparecer en la mochila de Delfi. El caso del buzo azul que no era de Tomás, aunque Tomás juraba y perjuraba que sí, hasta que Martina encontró la etiqueta con el nombre de otra persona. Casos chiquitos, sí. Pero para el que perdió algo, ningún caso es chiquito."
+    ]},
+    "cov-4": { img:"assets/cov-martina-puerta.webp", genre:"infantil", title:"Martina y el misterio de la puerta entre los grados", frag:[
+      { sub:"Del cuaderno de Martina" },
+      { sub:"(primera hoja, escrita con la lapicera que siempre pierdo)" },
+      "Hola. Si estás leyendo esto, es porque encontraste mi cuaderno, así que ya sos medio detective. Te cuento rápido: yo soy Martina y mi socio es Teo. Nos conocimos resolviendo el misterio de la ventana de abajo —ese fue nuestro primer caso, por si no lo leíste— y desde entonces no paramos más. Él se fija en los detalles chiquitos que nadie ve; yo hago las preguntas que a nadie se le ocurren. Juntos somos imparables. Casi.",
+      "Lo que anoté en estas hojas es nuestro segundo caso, y arranca con la cosa más rara que me pasó en la escuela: un día, entre el aula de quinto y la de sexto, apareció una puerta. Una puerta que el día anterior no estaba. Nadie sabía a dónde iba. Y vos ya me vas a ir conociendo: cuando algo no me cierra, no puedo dormir hasta averiguarlo.",
+      "Te pido una sola cosa: leé con los ojos bien abiertos, porque las pistas están en todos lados, sobre todo en las que parecen no importar. Ah, y agarrá un lápiz. Al final te dejé mi Bitácora de Detective, con ocho casos para que los resuelvas vos. Un buen detective siempre tiene un lápiz a mano.",
+      "Te espero del otro lado de la puerta.",
+      "— Martina"
+    ]},
+    "cov-5": { img:"assets/cov-baldosa.webp", genre:"relato", title:"La baldosa roja", frag:[
+      "Es mi único desvío. Mi única locura permitida. Treinta segundos de creerme el piantao de la canción antes de volver a ser el que abre la librería.",
+      "Ese día iba en el verso. Iba en «la luna rodando». Tenía la cabeza para arriba, buscando entre las nubes esa luna que no existe, cuando el pie derecho enganchó algo y el mundo se me dio vuelta.",
+      "No fue un tropezón cualquiera. Fue seco, brutal, como si alguien me hubiera arrancado el piso de un tirón. Manoteé el aire, no agarré nada, y caí. La rodilla primero, después la palma de la mano, después el hombro contra la baldosa fría. El celular salió disparado y la «Balada» se siguió escuchando desde el piso, lejana, ridícula, cantándole a la luna mientras yo estaba tirado como un trapo en la vereda de Arenales.",
+      "Me quedé un segundo así, boca abajo, con el corazón golpeando. «Qué papelón», pensé. Miré alrededor esperando la risa de alguien, la mano de algún alma buena. Nada. La gente seguía pasando, apurada, cada uno en su propia película.",
+      "Me di vuelta para ver con qué carajo me había tropezado. Y ahí estaba.",
+      "Una baldosa. Roja. De esas tradicionales, de vereda porteña, de las que hay millones y nadie mira. Pero esta no estaba en el piso. Esta estaba parada. Perfectamente vertical, apoyada sobre una sola arista, en un equilibrio que no tenía ningún sentido, como si el aire la sostuviera, como si la física del mundo se hubiera olvidado de ella. No estaba rota. No estaba levantada por una raíz. Estaba parada, sola, roja, imposible, esperándome."
+    ]},
+    "cov-6": { img:"assets/cov-frecuencia.webp", genre:"relato", title:"La misma frecuencia", frag:[
+      "La noche caía sobre la Plaza de Mayo como cae la ceniza sobre algo que ya se quemó: despacio, sin urgencia, tapándolo todo con una capa gris que borraba los contornos. Eran más de las once. El asfalto todavía guardaba el calor podrido del día, esa humedad porteña que se te mete en la ropa y no te suelta, y el aire olía a caño de escape, a paloma, a piedra vieja mojada por una lluvia que había pasado hacía rato y no había limpiado nada.",
+      "Jorge cruzó la plaza sin apurarse. Tenía el paso lento de los hombres a los que ya no los espera nadie: ni cansancio ni ganas, apenas el hábito de las piernas que saben adónde van aunque la cabeza esté en otro lado. Llevaba una campera de gabardina gastada en los codos, un pantalón que le quedaba grande —había perdido peso ese último año, todos se lo decían y él no contestaba— y en la mano derecha un bulto que apretaba como si fuera un pájaro que se le podía escapar.",
+      "Se frenó frente a la Casa Rosada.",
+      "La miró.",
+      "La miró como se mira una foto de alguien que ya no está: sin rabia, sin nostalgia dulce, con esa mezcla exacta de amor y bronca que solo se le tiene a las cosas que te prometieron algo y no cumplieron. El edificio estaba iluminado con esa luz naranja que lo hacía parecer más rosa todavía, casi de juguete, casi mentira. Detrás de las rejas, dos granaderos quietos como estatuas. Y arriba, la bandera colgando muerta, sin viento, un trapo enorme que a esa hora no significaba nada."
+    ]}
+  };
+  var reader=document.getElementById("reader");
+  function openReader(id){
+    var d=BOOKS[id]; if(!d) return;
+    var g=document.getElementById("r-genre"), t=document.getElementById("r-title"), f=document.getElementById("r-frag");
+    if(g) g.textContent=d.genre||"";
+    if(t) t.textContent=d.title||"";
+    if(f){
+      f.innerHTML="";
+      (d.frag||[]).forEach(function(p){
+        var el=document.createElement("p");
+        if(typeof p==="object"&&p.sub){ el.className="sub"; el.textContent=p.sub; }
+        else { el.textContent=p; }
+        f.appendChild(el);
+      });
+      f.scrollTop=0;
+    }
+    if(reader){ reader.hidden=false; document.body.style.overflow="hidden"; var card=reader.querySelector(".modal-card"); if(card) card.scrollTop=0; }
+  }
+  function closeReader(){ if(reader){ reader.hidden=true; document.body.style.overflow=""; } }
+  document.querySelectorAll(".book").forEach(function(b){ b.addEventListener("click",function(){ openReader(b.getAttribute("data-id")); }); });
+  if(reader){ reader.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click",closeReader); }); }
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeReader(); });
+
+  /* ---- game card light ---- */
+  document.querySelectorAll(".gcard").forEach(function(c){ c.addEventListener("pointermove",function(e){
+    var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px"); }); });
+
+  /* ---- case tilt ---- */
+  if(hasFine && !reduce){
+    document.querySelectorAll(".tilt").forEach(function(c){
+      c.addEventListener("pointermove",function(e){ var r=c.getBoundingClientRect();
+        var rx=((e.clientY-r.top)/r.height-.5)*-5, ry=((e.clientX-r.left)/r.width-.5)*5;
+        c.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg)"; });
+      c.addEventListener("pointerleave",function(){ c.style.transform=""; });
+    });
+  }
+
+  /* ---- copy ---- */
+  document.querySelectorAll(".copy").forEach(function(btn){ btn.addEventListener("click",function(){
+    var txt=btn.getAttribute("data-copy"), s=btn.querySelector("small");
+    function ok(){ if(s){ var o=s.textContent; s.textContent="¡copiado!"; setTimeout(function(){ s.textContent=o; },1500);} }
+    try{ navigator.clipboard.writeText(txt).then(ok,fb); }catch(e){ fb(); }
+    function fb(){ var t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy"); ok();}catch(_){} document.body.removeChild(t);} }); });
+
+  /* ---- WebGL particle hero ---- */
+  var renderer, scene, camera, group, raf, heroVisible=true;
+  function initGL(){
+    if(reduce || typeof THREE==="undefined") return;
+    var canvas=document.getElementById("bg"); if(!canvas) return;
+    try{
+      renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    }catch(e){ canvas.style.display="none"; return; }
+    renderer.setClearColor(0x000000,0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(62, window.innerWidth/window.innerHeight,0.1,100); camera.position.z=15;
+    group=new THREE.Group(); scene.add(group);
+    var mobile=window.innerWidth<760;
+    function cloud(count,color,spread,size){
+      var g=new THREE.BufferGeometry(), pos=new Float32Array(count*3);
+      for(var i=0;i<count;i++){ var r=spread*(0.55+Math.random()*0.45);
+        var th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
+        pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=r*Math.sin(ph)*Math.sin(th)*0.8; pos[i*3+2]=r*Math.cos(ph); }
+      g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+      var m=new THREE.PointsMaterial({size:size,color:color,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+      return new THREE.Points(g,m);
+    }
+    var n = mobile?1200:2600;
+    var c1=cloud(n,0x8AA2FF,9,0.055), c2=cloud(Math.round(n*0.5),0x5FD6C4,7,0.05), c3=cloud(Math.round(n*0.28),0xE7B57A,11,0.045);
+    group.add(c1); group.add(c2); group.add(c3);
+    function resize(){ camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth,window.innerHeight,false); }
+    resize(); window.addEventListener("resize",resize);
+    var hero=document.getElementById("top");
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ heroVisible=es[0].isIntersecting; }).observe(hero); }
+    var tx=0,ty=0;
+    function loop(){ raf=requestAnimationFrame(loop);
+      if(!heroVisible||document.hidden) return;
+      tx+=(pmx-tx)*0.04; ty+=(pmy-ty)*0.04;
+      group.rotation.y+=0.0007; group.rotation.x = ty*0.4;
+      group.rotation.y += (tx*0.0025);
+      c2.rotation.y-=0.0012; c3.rotation.x+=0.0009;
+      camera.position.x += (tx*2 - camera.position.x)*0.05;
+      camera.position.y += (-ty*2 - camera.position.y)*0.05;
+      camera.lookAt(0,0,0);
+      renderer.render(scene,camera);
+    }
+    loop();
+  }
+  initGL();
+
+  /* ---- master rAF for nav + cursor ---- */
+  function frame(){
+    requestAnimationFrame(frame);
+    // cursor light
+    if(cl && hasFine && !reduce){ cx+=(mx-cx)*0.12; cy+=(my-cy)*0.12; cl.style.transform="translate("+cx+"px,"+cy+"px)"; }
+    // ink nav
+    if(nav){
+      setActive(currentSection());
+      // bend toward cursor horizontally
+      if(hasFine && !reduce){ var navR=nav.getBoundingClientRect(); var prox=1-Math.min(1,Math.abs(mx-navR.left)/360); bendT=(mx<navR.left? -1:1)*prox*7; }
+      bend+=(bendT-bend)*0.08;
+      // nib eases to target + slight cursor pull
+      nibY+=(nibTarget-nibY)*0.12;
+      if(base) base.setAttribute("d", pathD(bend));
+      if(fill){ fill.setAttribute("d", pathD(bend));
+        var frac=(nibY-6)/388; fillLen+=((fillTotal*frac)-fillLen)*0.12; fill.style.strokeDashoffset=fillTotal-fillLen; }
+      if(nib){ nib.setAttribute("cy", nibY); nib.setAttribute("cx", 13+bend*(((nibY-6)/388)<0.5?((nibY-6)/388)*2:(1-(nibY-6)/388)*2)); }
+    }
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

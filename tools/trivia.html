@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia — Tu Empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-dark:#27314A;
+  --green:#4F46E5;
+  --green-light:#818CF8;
+  --green-tint:#EEF0FB;
+  --fire:#0D9488;
+  --fire-dark:#0F766E;
+  --ban:#B23A2E;
+  --ban-tint:#FBEAE8;
+  --ink:#1E2433;
+  --muted:#5A6377;
+  --line:#DDE2EC;
+  --paper:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--green-tint);
+  display:flex;justify-content:center;min-height:100vh;color:var(--ink);
+}
+#app{width:100%;max-width:680px;padding:18px 14px 40px}
+
+/* ---------- Pantalla de inicio ---------- */
+#setup{padding:6px 4px}
+.logo{
+  text-align:center;padding:26px 20px 22px;margin-bottom:16px;
+  background:var(--green-dark);border-radius:18px;position:relative;overflow:hidden;
+  box-shadow:0 6px 24px rgba(39,49,74,.13);
+}
+.logo::after{
+  content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;
+  border-radius:50%;background:var(--green);opacity:.45;
+}
+.logo div{font-size:42px;margin-bottom:6px;position:relative;z-index:1}
+.logo h1{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;
+  color:#fff;position:relative;z-index:1;
+}
+.logo p{font-size:13px;color:#BFC6E8;margin-top:5px;position:relative;z-index:1}
+
+.card{
+  background:var(--paper);border-radius:16px;padding:18px 20px;margin-bottom:14px;
+  box-shadow:0 2px 10px rgba(39,49,74,.07);border:none;
+}
+.card h3{
+  font-size:12px;font-weight:700;color:var(--green);margin-bottom:12px;
+  text-transform:uppercase;letter-spacing:.14em;
+}
+.player-row{display:flex;gap:8px;margin-bottom:10px}
+.pi{
+  flex:1;padding:11px 14px;border:1.6px solid var(--line);border-radius:12px;
+  font-size:14px;outline:none;font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);
+  transition:border-color .13s ease;
+}
+.pi::placeholder{color:#99A1B5;font-weight:500}
+.pi:focus{border-color:var(--green)}
+.add-btn{
+  padding:11px 18px;background:var(--green-dark);color:#fff;border:none;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background .15s ease;
+}
+.add-btn:hover{background:var(--green)}
+.ptag{
+  display:inline-flex;align-items:center;gap:6px;background:var(--green-tint);
+  border:1.4px solid var(--line);border-radius:999px;padding:5px 13px;margin:3px;
+  font-size:13px;font-weight:600;color:var(--green-dark);
+}
+.ptag span{cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.ptag span:hover{color:var(--ban)}
+
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat-btn{
+  display:flex;align-items:center;gap:8px;padding:11px 13px;
+  border:1.6px solid var(--line);border-radius:12px;cursor:pointer;background:var(--paper);
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink);
+  transition:all .13s ease;text-align:left;width:100%;
+}
+.cat-btn:hover{border-color:var(--green)}
+.cat-btn:focus-visible{outline:3px solid var(--green-light);outline-offset:2px}
+.cat-btn.selected{border-color:var(--green-dark);background:var(--green-dark);color:#fff}
+.cat-icon{font-size:18px;flex-shrink:0}
+.cat-count{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600}
+.cat-btn.selected .cat-count{color:#BFC6E8}
+.sel-all{
+  font-size:12px;font-weight:600;color:var(--green);cursor:pointer;
+  text-decoration:underline;margin-bottom:10px;display:inline-block;
+}
+.sel-all:hover{color:var(--green-dark)}
+.qpp-row{display:flex;gap:8px}
+.qpp{flex:1;padding:12px 0;border:1.6px solid var(--line);border-radius:12px;background:var(--paper);font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .13s ease}
+.qpp:hover{border-color:var(--green)}
+.qpp.on{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+.qpp-hint{font-size:12px;color:var(--muted);margin-top:10px}
+.start-btn{
+  width:100%;padding:15px;background:var(--fire);color:#fff;border:none;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;
+  transition:background .15s ease;box-shadow:0 2px 10px rgba(225,90,45,.25);
+}
+.start-btn:hover{background:var(--fire-dark)}
+.start-btn:disabled{background:#C3C9DC;cursor:default;box-shadow:none}
+.start-btn:focus-visible{outline:3px solid var(--green-light);outline-offset:2px}
+
+/* ---------- Pantalla de turno ---------- */
+#turn-screen{
+  display:none;padding:44px 24px;text-align:center;background:var(--paper);
+  border-radius:18px;margin-top:8px;box-shadow:0 2px 10px rgba(39,49,74,.07);
+}
+.turn-emoji{font-size:52px;margin-bottom:12px}
+.turn-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.turn-name{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;
+  color:var(--green-dark);margin-bottom:22px;
+}
+.ver-btn{
+  padding:13px 34px;background:var(--green-dark);color:#fff;border:none;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s ease;
+}
+.ver-btn:hover{background:var(--green)}
+
+/* ---------- Pantalla de pregunta ---------- */
+#q-screen{display:none;padding:8px 2px}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.q-tag{
+  font-size:11px;font-weight:700;letter-spacing:.06em;padding:6px 13px;border-radius:999px;
+  background:var(--green-dark);color:#fff;
+}
+.q-player{font-size:12px;color:var(--muted);font-weight:600;max-width:120px;text-align:right}
+.q-card{
+  background:var(--paper);border-radius:16px;padding:18px 20px;margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(39,49,74,.07);
+}
+.q-cat{
+  font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;
+  letter-spacing:.14em;margin-bottom:8px;
+}
+.q-text{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;
+  line-height:1.45;color:var(--ink);
+}
+.opt{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  border:1.6px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--paper);transition:all .13s ease;text-align:left;width:100%;
+  box-shadow:0 1px 5px rgba(39,49,74,.05);
+}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--green-tint)}
+.opt:disabled{cursor:default}
+.opt-letter{
+  width:28px;height:28px;border-radius:50%;background:var(--green-tint);color:var(--green-dark);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.opt.correct{background:var(--green-tint)!important;border-color:var(--green)!important}
+.opt.correct .opt-letter{background:var(--green);color:#fff}
+.opt.wrong{background:var(--ban-tint)!important;border-color:var(--ban)!important}
+.opt.wrong .opt-letter{background:var(--ban);color:#fff}
+
+/* timer */
+#tarc{stroke:var(--green)}
+#ttext{fill:var(--ink);font-family:'Bricolage Grotesque',sans-serif}
+
+/* ---------- Pantalla de resultado ---------- */
+#res-screen{
+  display:none;padding:30px 24px;text-align:center;background:var(--paper);
+  border-radius:18px;margin-top:8px;box-shadow:0 2px 10px rgba(39,49,74,.07);
+}
+.res-emoji{font-size:64px;margin-bottom:12px}
+.res-title{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;
+  margin-bottom:8px;color:var(--green-dark);
+}
+.res-msg{font-size:14px;color:var(--muted);line-height:1.5}
+.res-correct{font-size:13px;margin-top:12px;font-weight:700;color:var(--green);line-height:1.5}
+.next-btn{
+  margin-top:20px;padding:13px 34px;background:var(--green-dark);color:#fff;border:none;
+  border-radius:12px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
+  transition:background .15s ease;
+}
+.next-btn:hover{background:var(--green)}
+
+/* ---------- Pantalla de puntajes ---------- */
+#score-screen{
+  display:none;padding:26px 24px;background:var(--paper);
+  border-radius:18px;margin-top:8px;box-shadow:0 2px 10px rgba(39,49,74,.07);
+}
+.score-header{text-align:center;margin-bottom:18px}
+.score-header div{font-size:40px;margin-bottom:8px}
+.score-header h2{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:var(--green-dark);
+}
+.score-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 4px;border-bottom:1px solid var(--green-tint);
+}
+.score-row:last-child{border-bottom:none}
+.score-left{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.score-pts{
+  font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:800;color:var(--green-dark);
+  font-variant-numeric:tabular-nums;
+}
+.replay-btn{
+  width:100%;padding:14px;background:var(--fire);color:#fff;border:none;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:20px;
+  transition:background .15s ease;box-shadow:0 2px 10px rgba(225,90,45,.25);
+}
+.replay-btn:hover{background:var(--fire-dark)}
+
+canvas#fw{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+<div id="app">
+
+<div id="setup">
+  <div class="logo">
+    <div>🧠</div>
+    <h1>Trivia — Tu Empresa</h1>
+    <p>Plantilla de capacitación · Tu Empresa</p>
+  </div>
+  <div class="card">
+    <h3>👥 Participantes</h3>
+    <div class="player-row">
+      <input class="pi" id="pinput" type="text" placeholder="Nombre del participante..." maxlength="30">
+      <button class="add-btn" id="add-btn">+ Agregar</button>
+    </div>
+    <div id="plist"></div>
+  </div>
+  <div class="card">
+    <h3>📚 Seleccioná los temas</h3>
+    <span class="sel-all" id="sel-all-btn">Seleccionar todos</span>
+    <div class="cats" id="cats-grid"></div>
+  </div>
+  <div class="card">
+    <h3>🔢 Preguntas por jugador</h3>
+    <div class="qpp-row" id="qpp-row">
+      <button class="qpp" data-n="3">3</button>
+      <button class="qpp on" data-n="5">5</button>
+      <button class="qpp" data-n="10">10</button>
+    </div>
+    <div class="qpp-hint" id="qpp-hint"></div>
+  </div>
+  <button class="start-btn" id="start-btn" disabled>Comenzar juego</button>
+</div>
+
+<div id="turn-screen">
+  <div class="turn-emoji">👤</div>
+  <div class="turn-label">Le toca jugar a</div>
+  <div class="turn-name" id="turn-name"></div>
+  <button class="ver-btn" id="ver-btn">Ver pregunta →</button>
+</div>
+
+<div id="q-screen">
+  <div class="q-header">
+    <span class="q-tag" id="q-counter"></span>
+    <div style="text-align:center">
+      <svg viewBox="0 0 72 72" width="64" height="64">
+        <circle cx="36" cy="36" r="30" fill="none" stroke="#D8E6DC" stroke-width="5"/>
+        <circle id="tarc" cx="36" cy="36" r="30" fill="none" stroke="#4F46E5" stroke-width="5"
+          stroke-dasharray="188.5" stroke-dashoffset="0" stroke-linecap="round"
+          transform="rotate(-90 36 36)" style="transition:stroke-dashoffset 1s linear,stroke .3s"/>
+        <text id="ttext" x="36" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">30</text>
+      </svg>
+    </div>
+    <span class="q-player" id="q-player"></span>
+  </div>
+  <div class="q-card">
+    <div class="q-cat" id="q-cat"></div>
+    <div class="q-text" id="q-text"></div>
+  </div>
+  <div id="q-opts"></div>
+</div>
+
+<div id="res-screen">
+  <div class="res-emoji" id="res-emoji"></div>
+  <div class="res-title" id="res-title"></div>
+  <div class="res-msg" id="res-msg"></div>
+  <div class="res-correct" id="res-correct"></div>
+  <button class="next-btn" id="next-btn">Siguiente →</button>
+</div>
+
+<div id="score-screen">
+  <div class="score-header">
+    <div>🏆</div>
+    <h2>Resultados finales</h2>
+  </div>
+  <div id="score-list"></div>
+  <button class="replay-btn" id="replay-btn">↺ Jugar de nuevo</button>
+</div>
+
+</div>
+<script>
+var BANK = {
+"Historia": [
+  {q:"¿En qué año cayó el Muro de Berlín?",opts:["1987","1989","1991","1993"],ans:1},
+  {q:"¿Quién fue el primer emperador romano?",opts:["Julio César","Augusto","Nerón","Trajano"],ans:1},
+  {q:"¿En qué año llegó Cristóbal Colón a América?",opts:["1490","1492","1498","1500"],ans:1},
+  {q:"¿Qué civilización construyó Machu Picchu?",opts:["Azteca","Maya","Inca","Olmeca"],ans:2},
+  {q:"¿En qué país comenzó la Revolución Industrial?",opts:["Francia","Alemania","Inglaterra","Estados Unidos"],ans:2},
+  {q:"¿Quién esculpió el David durante el Renacimiento?",opts:["Leonardo da Vinci","Miguel Ángel","Rafael","Donatello"],ans:1},
+],
+"Ciencia": [
+  {q:"¿Cuál es el planeta más grande del sistema solar?",opts:["Saturno","Júpiter","Neptuno","Tierra"],ans:1},
+  {q:"¿Cuál es el símbolo químico del oro?",opts:["Au","Ag","Or","Go"],ans:0},
+  {q:"¿Cuántos huesos tiene aproximadamente el cuerpo humano adulto?",opts:["106","206","306","406"],ans:1},
+  {q:"¿Qué gas absorben las plantas para la fotosíntesis?",opts:["Oxígeno","Nitrógeno","Dióxido de carbono","Hidrógeno"],ans:2},
+  {q:"¿Quién propuso la teoría de la relatividad?",opts:["Isaac Newton","Albert Einstein","Galileo Galilei","Stephen Hawking"],ans:1},
+  {q:"¿Qué metal es líquido a temperatura ambiente?",opts:["Plomo","Mercurio","Hierro","Aluminio"],ans:1},
+],
+"Geografía": [
+  {q:"¿Cuál es el país más extenso del mundo?",opts:["Canadá","China","Rusia","Estados Unidos"],ans:2},
+  {q:"¿En qué continente está el desierto del Sahara?",opts:["Asia","África","Oceanía","América"],ans:1},
+  {q:"¿Cuál es la capital de Australia?",opts:["Sídney","Melbourne","Canberra","Perth"],ans:2},
+  {q:"¿Cuál es el océano más grande del planeta?",opts:["Atlántico","Índico","Pacífico","Ártico"],ans:2},
+  {q:"¿Cuál es la montaña más alta del mundo?",opts:["K2","Everest","Aconcagua","Kilimanjaro"],ans:1},
+  {q:"¿En qué país se encuentra la Torre Eiffel?",opts:["Italia","Francia","España","Bélgica"],ans:1},
+],
+"Cine y TV": [
+  {q:"¿Qué película de James Cameron trata sobre un barco que se hunde en 1912?",opts:["Poseidón","Titanic","Náufrago","Interestelar"],ans:1},
+  {q:"¿Cómo se llama el mago protagonista de la saga de J.K. Rowling?",opts:["Frodo","Harry Potter","Gandalf","Percy"],ans:1},
+  {q:"¿Qué estudio de animación creó a Mickey Mouse?",opts:["Warner Bros","Disney","Pixar","Universal"],ans:1},
+  {q:"¿En qué saga aparece la frase 'Que la Fuerza te acompañe'?",opts:["Star Trek","Star Wars","Avatar","Matrix"],ans:1},
+  {q:"¿Quién dirigió la película 'Pulp Fiction'?",opts:["Steven Spielberg","Quentin Tarantino","Martin Scorsese","Christopher Nolan"],ans:1},
+  {q:"¿En qué serie española aparece el personaje 'El Profesor'?",opts:["Élite","La Casa de Papel","Vis a Vis","Narcos"],ans:1},
+],
+"Música": [
+  {q:"¿Qué banda británica lanzó el álbum 'Abbey Road'?",opts:["The Rolling Stones","The Beatles","Queen","Pink Floyd"],ans:1},
+  {q:"¿Cuántas cuerdas tiene una guitarra clásica estándar?",opts:["Cuatro","Cinco","Seis","Siete"],ans:2},
+  {q:"¿Qué instrumento tiene 88 teclas?",opts:["Órgano","Piano","Acordeón","Clavicémbalo"],ans:1},
+  {q:"¿A qué artista se lo conoce como 'El Rey del Pop'?",opts:["Elvis Presley","Michael Jackson","Prince","Freddie Mercury"],ans:1},
+  {q:"¿De qué país es originario el tango?",opts:["Brasil","Argentina","España","México"],ans:1},
+  {q:"¿En qué país nació el género musical reggae?",opts:["Cuba","Jamaica","Colombia","Trinidad y Tobago"],ans:1},
+],
+"Deportes": [
+  {q:"¿Cada cuántos años se disputa la Copa del Mundo de fútbol?",opts:["Dos","Tres","Cuatro","Cinco"],ans:2},
+  {q:"¿Cuántos jugadores tiene un equipo de fútbol en cancha?",opts:["Nueve","Diez","Once","Doce"],ans:2},
+  {q:"¿En qué deporte se destacó Michael Jordan?",opts:["Fútbol americano","Básquet","Béisbol","Tenis"],ans:1},
+  {q:"¿En qué país se originaron los Juegos Olímpicos?",opts:["Italia","Grecia","Egipto","China"],ans:1},
+  {q:"¿Cuántos puntos vale un lanzamiento de triple en básquet?",opts:["Uno","Dos","Tres","Cuatro"],ans:2},
+  {q:"¿Con qué deporte se asocia a Roger Federer?",opts:["Golf","Tenis","Natación","Ciclismo"],ans:1},
+],
+"Arte y Literatura": [
+  {q:"¿Quién escribió 'Don Quijote de la Mancha'?",opts:["Lope de Vega","Miguel de Cervantes","Jorge Luis Borges","Federico García Lorca"],ans:1},
+  {q:"¿Quién pintó 'La Mona Lisa'?",opts:["Vincent van Gogh","Leonardo da Vinci","Pablo Picasso","Rembrandt"],ans:1},
+  {q:"¿De qué país era el pintor Pablo Picasso?",opts:["Italia","España","Francia","Portugal"],ans:1},
+  {q:"¿Quién escribió 'Cien años de soledad'?",opts:["Mario Vargas Llosa","Gabriel García Márquez","Julio Cortázar","Pablo Neruda"],ans:1},
+  {q:"¿Qué movimiento artístico representó Salvador Dalí?",opts:["Cubismo","Surrealismo","Impresionismo","Realismo"],ans:1},
+  {q:"¿Quién escribió 'Romeo y Julieta'?",opts:["William Shakespeare","Molière","Dante Alighieri","Goethe"],ans:0},
+],
+"Tecnología": [
+  {q:"¿Quién fundó Microsoft junto a Paul Allen?",opts:["Steve Jobs","Bill Gates","Mark Zuckerberg","Elon Musk"],ans:1},
+  {q:"¿Qué significan las siglas 'WWW'?",opts:["World Wide Web","Web World Wide","Wide World Web","World Web Wide"],ans:0},
+  {q:"¿Qué empresa lanzó el primer iPhone?",opts:["Samsung","Apple","Nokia","Google"],ans:1},
+  {q:"¿Qué lenguaje se usa principalmente para dar estilo a las páginas web?",opts:["HTML","CSS","Python","SQL"],ans:1},
+  {q:"¿Qué red social usó históricamente un pájaro como logo?",opts:["Facebook","Twitter","Instagram","LinkedIn"],ans:1},
+  {q:"¿Qué dispositivo lanzó Apple en 2001 para escuchar música?",opts:["Walkman","iPod","Discman","Zune"],ans:1},
+],
+};
+
+var CAT_ICONS = {
+  "Historia":"🏛️", "Ciencia":"🔬", "Geografía":"🌍", "Cine y TV":"🎬", "Música":"🎵", "Deportes":"⚽", "Arte y Literatura":"🎨", "Tecnología":"💻"
+};
+
+var players=[], scores={}, selectedCats=[], questionPool=[];
+var currentQ=0, currentPlayer=0, timer=null, timeLeft=30;
+
+function G(id){return document.getElementById(id);}
+function showOnly(id){
+  ['setup','turn-screen','q-screen','res-screen','score-screen'].forEach(function(s){
+    G(s).style.display=s===id?'block':'none';
+  });
+}
+
+var cats=Object.keys(BANK);
+selectedCats=cats.slice();
+var grid=G('cats-grid');
+cats.forEach(function(cat){
+  var btn=document.createElement('button');
+  btn.className='cat-btn selected'; btn.dataset.cat=cat;
+  btn.innerHTML='<span class="cat-icon">'+CAT_ICONS[cat]+'</span><span>'+cat+'</span><span class="cat-count">'+BANK[cat].length+'p</span>';
+  btn.onclick=function(){toggleCat(cat,btn);};
+  grid.appendChild(btn);
+});
+
+function toggleCat(cat,btn){
+  var idx=selectedCats.indexOf(cat);
+  if(idx>=0){if(selectedCats.length===1)return;selectedCats.splice(idx,1);btn.classList.remove('selected');}
+  else{selectedCats.push(cat);btn.classList.add('selected');}
+  updateStartBtn();
+}
+
+G('sel-all-btn').onclick=function(){
+  var allSel=selectedCats.length===cats.length;
+  selectedCats=allSel?[cats[0]]:cats.slice();
+  document.querySelectorAll('.cat-btn').forEach(function(b){
+    b.classList.toggle('selected',selectedCats.indexOf(b.dataset.cat)>=0);
+  });
+  G('sel-all-btn').textContent=allSel?'Seleccionar todos':'Deseleccionar todos';
+  updateStartBtn();
+};
+
+G('add-btn').onclick=addPlayer;
+G('pinput').onkeydown=function(e){if(e.key==='Enter')addPlayer();};
+
+function addPlayer(){
+  var n=G('pinput').value.trim();
+  if(!n||players.indexOf(n)>=0)return;
+  players.push(n);scores[n]=0;
+  renderPlayers();G('pinput').value='';G('pinput').focus();updateStartBtn();
+}
+
+function removePlayer(name){
+  players=players.filter(function(p){return p!==name;});
+  delete scores[name];renderPlayers();updateStartBtn();
+}
+
+function renderPlayers(){
+  G('plist').innerHTML=players.map(function(p){
+    return '<span class="ptag">👤 '+p+' <span onclick="removePlayer(\''+p.replace(/'/g,"\\'")+'\')">\xd7</span></span>';
+  }).join('');
+  if(typeof updateQppHint==='function') updateQppHint();
+}
+
+function updateStartBtn(){G('start-btn').disabled=players.length===0||selectedCats.length===0;}
+
+G('start-btn').onclick=startGame;
+
+var perPlayer=5;
+document.querySelectorAll('.qpp').forEach(function(b){
+  b.onclick=function(){
+    perPlayer=parseInt(b.dataset.n,10);
+    document.querySelectorAll('.qpp').forEach(function(x){x.classList.toggle('on',x===b);});
+    updateQppHint();
+  };
+});
+function updateQppHint(){
+  var n=players.length;
+  G('qpp-hint').textContent = n ? ('Total: '+(perPlayer*n)+' preguntas \u00b7 '+perPlayer+' por jugador ('+n+').') : ('Eleg\u00ed cu\u00e1ntas preguntas responde cada jugador.');
+}
+updateQppHint();
+
+function startGame(){
+  var pool=[];
+  selectedCats.forEach(function(cat){
+    BANK[cat].forEach(function(q){pool.push({cat:cat,q:q.q,opts:q.opts,ans:q.ans});});
+  });
+  pool.sort(function(){return Math.random()-.5;});
+  var want = perPlayer * players.length;
+  questionPool=pool.slice(0, Math.min(want, pool.length));
+  // Mezcla aleatoria de las opciones en cada pregunta (la correcta cae en cualquier posición)
+  questionPool.forEach(function(it){
+    var pairs=it.opts.map(function(o,i){return {o:o,c:(i===it.ans)};});
+    for(var i=pairs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pairs[i];pairs[i]=pairs[j];pairs[j]=t;}
+    it.opts=pairs.map(function(p){return p.o;});
+    it.ans=0;
+    for(var k=0;k<pairs.length;k++){if(pairs[k].c){it.ans=k;break;}}
+  });
+  currentQ=0;currentPlayer=0;
+  players.forEach(function(p){scores[p]=0;});
+  showTurn();
+}
+
+function showTurn(){clearTimer();stopFW();G('turn-name').textContent=players[currentPlayer%players.length];showOnly('turn-screen');}
+
+G('ver-btn').onclick=showQuestion;
+
+function showQuestion(){
+  var q=questionPool[currentQ];
+  var L=['A','B','C','D'];
+  G('q-counter').textContent='Pregunta '+(currentQ+1)+' / '+questionPool.length;
+  G('q-player').textContent=players[currentPlayer%players.length];
+  G('q-cat').textContent=q.cat;G('q-text').textContent=q.q;
+  G('q-opts').innerHTML=q.opts.map(function(o,i){
+    return '<button class="opt" id="opt'+i+'" onclick="answer('+i+')"><span class="opt-letter">'+L[i]+'</span>'+o+'</button>';
+  }).join('');
+  showOnly('q-screen');startTimer(q);
+}
+
+function startTimer(q){
+  timeLeft=30;
+  var arc=G('tarc'),txt=G('ttext'),full=188.5;
+  arc.style.stroke='#4F46E5';arc.setAttribute('stroke-dashoffset','0');txt.textContent='30';
+  timer=setInterval(function(){
+    timeLeft--;txt.textContent=timeLeft;
+    arc.setAttribute('stroke-dashoffset',String(full*(1-timeLeft/30)));
+    if(timeLeft<=10)arc.style.stroke='#B23A2E';
+    if(timeLeft<=0){clearInterval(timer);buzz();disableOpts();showResult('timeout',q);}
+  },1000);
+}
+
+function clearTimer(){if(timer){clearInterval(timer);timer=null;}}
+
+function disableOpts(){document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;});}
+
+function answer(idx){
+  clearTimer();disableOpts();
+  var q=questionPool[currentQ];
+  var L=['A','B','C','D'];
+  var btn=G('opt'+idx),correct=G('opt'+q.ans);
+  if(idx===q.ans){btn.classList.add('correct');scores[players[currentPlayer%players.length]]++;launchFW();showResult('correct',q);}
+  else{btn.classList.add('wrong');correct.classList.add('correct');showResult('wrong',q);}
+}
+
+function showResult(type,q){
+  clearTimer();
+  var L=['A','B','C','D'];
+  if(type==='correct'){G('res-emoji').textContent='🎉';G('res-title').textContent='¡Correcto!';G('res-msg').textContent='¡Excelente, '+players[currentPlayer%players.length]+'!';G('res-correct').textContent='';}
+  else if(type==='wrong'){G('res-emoji').textContent='😔';G('res-title').textContent='Respuesta incorrecta';G('res-msg').textContent='No te preocupes, la próxima puede ser tuya.';G('res-correct').textContent='Correcta: '+L[q.ans]+') '+q.opts[q.ans];}
+  else{G('res-emoji').textContent='⏰';G('res-title').textContent='¡Tiempo cumplido!';G('res-msg').textContent='Se acabó el tiempo para esta pregunta.';G('res-correct').textContent='Correcta: '+L[q.ans]+') '+q.opts[q.ans];}
+  var isLast=currentQ>=questionPool.length-1;
+  G('next-btn').textContent=isLast?'Ver resultados 🏆':'Siguiente →';
+  showOnly('res-screen');
+}
+
+G('next-btn').onclick=function(){stopFW();currentQ++;currentPlayer++;if(currentQ>=questionPool.length){showScoreboard();return;}showTurn();};
+
+function showScoreboard(){
+  var sorted=players.slice().sort(function(a,b){return scores[b]-scores[a];});
+  var medals=['🥇','🥈','🥉'];
+  G('score-list').innerHTML=sorted.map(function(p,i){
+    return '<div class="score-row"><div class="score-left"><span style="font-size:22px">'+(medals[i]||'🎓')+'</span>'+p+'</div><span class="score-pts">'+scores[p]+' pts</span></div>';
+  }).join('');
+  showOnly('score-screen');
+}
+
+G('replay-btn').onclick=function(){
+  players.forEach(function(p){scores[p]=0;});G('plist').innerHTML='';
+  players=[];scores={};G('start-btn').disabled=true;showOnly('setup');
+};
+
+function buzz(){
+  try{var c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.type='sawtooth';o.frequency.setValueAtTime(160,c.currentTime);
+  g.gain.setValueAtTime(.4,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.9);
+  o.start();o.stop(c.currentTime+.9);}catch(e){}
+}
+
+var cv=G('fw'),ct=cv.getContext('2d'),parts=[],fwInt=null;
+
+function launchFW(){
+  cv.width=window.innerWidth;cv.height=window.innerHeight;cv.style.display='block';parts=[];
+  for(var i=0;i<7;i++){(function(d){setTimeout(function(){burst(Math.random()*cv.width,Math.random()*cv.height*.6);},d);})(i*180);}
+  if(!fwInt)fwInt=setInterval(drawParts,16);
+  try{var c=new(window.AudioContext||window.webkitAudioContext)();
+  [0,.08,.18].forEach(function(t){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+  o.frequency.value=550+Math.random()*450;g.gain.setValueAtTime(.12,c.currentTime+t);
+  g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.3);o.start(c.currentTime+t);o.stop(c.currentTime+t+.35);});}catch(e){}
+}
+
+function burst(x,y){
+  var cols=['#e74c3c','#f39c12','#2ecc71','#3498db','#9b59b6','#e91e63','#00bcd4','#ffeb3b'];
+  for(var i=0;i<65;i++){var a=(Math.PI*2*i)/65,s=3+Math.random()*5;
+  parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,alpha:1,color:cols[Math.floor(Math.random()*cols.length)],size:2+Math.random()*3});}
+}
+
+function drawParts(){
+  ct.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.alpha>.02;});
+  parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.1;p.alpha-=.016;
+  ct.save();ct.globalAlpha=p.alpha;ct.fillStyle=p.color;ct.beginPath();ct.arc(p.x,p.y,p.size,0,Math.PI*2);ct.fill();ct.restore();});
+  if(!parts.length)stopFW();
+}
+
+function stopFW(){if(fwInt){clearInterval(fwInt);fwInt=null;}ct.clearRect(0,0,cv.width,cv.height);cv.style.display='none';parts=[];}
+
+showOnly('setup');
+</script>
+</body>
+</html>

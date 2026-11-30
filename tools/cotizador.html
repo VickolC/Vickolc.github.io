@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotizador de Servicios · Tu Empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-dark:#27314A; --green:#4F46E5; --green-light:#818CF8; --green-tint:#EEF0FB;
+    --fire:#0D9488; --fire-dark:#0F766E; --fire-tint:#E6F4F2;
+    --ban:#B23A2E; --ban-tint:#FBEAE8;
+    --ink:#1E2433; --muted:#5A6377; --line:#DDE2EC; --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--green-tint);color:var(--ink);min-height:100vh}
+
+  .intbar{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.03em;box-shadow:0 2px 8px rgba(0,0,0,.15);text-align:center}
+  .intbar .lock{font-size:15px}
+  .intbar small{font-weight:500;opacity:.9}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;position:relative;z-index:1}
+
+  header{background:var(--green-dark);border-radius:18px;padding:26px 30px;color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;border-radius:50%;background:var(--green);opacity:.5}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green-light);margin-bottom:6px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.05}
+  .header-sub{margin-top:8px;font-size:14px;color:#D6DAF2;max-width:640px}
+  .header-badge{position:absolute;right:26px;bottom:22px;background:var(--green);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:22px;margin-top:22px;align-items:start}
+  @media(max-width:940px){.grid{grid-template-columns:1fr}.result-col{position:static}}
+
+  .filters{display:flex;flex-direction:column;gap:14px}
+  .fgroup{background:var(--paper);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(39,49,74,.07)}
+  .fgroup.hidden{display:none}
+  .fgroup-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .fnum{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:#fff;background:var(--green);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .flabel{font-weight:700;font-size:15px}
+  .fhint{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.6px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .13s ease;text-align:left}
+  .chip small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+  .chip:hover{border-color:var(--green)}
+  .chip:focus-visible{outline:3px solid var(--green-light);outline-offset:2px}
+  .chip.on{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+  .chip.on small{color:#BFC6E8}
+  .chip:disabled{opacity:.4;cursor:not-allowed}
+
+  .sub-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 8px}
+
+  .acc-row{display:flex;align-items:center;gap:12px;width:100%;border:1.6px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .13s ease;text-align:left}
+  .acc-row:hover{border-color:var(--green)}
+  .acc-row:focus-visible{outline:3px solid var(--green-light);outline-offset:2px}
+  .acc-row.on{border-color:var(--green);background:var(--green-tint)}
+  .acc-check{width:22px;height:22px;border-radius:6px;border:2px solid #C3C9DC;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;transition:all .13s ease}
+  .acc-row.on .acc-check{background:var(--green);border-color:var(--green)}
+  .acc-name{font-weight:600;font-size:14px;color:var(--ink)}
+  .acc-price{margin-left:auto;font-weight:700;font-size:13.5px;color:var(--green-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .acc-fixed{font-size:12px;color:var(--muted);background:var(--green-tint);border-radius:10px;padding:10px 14px;line-height:1.5}
+  .acc-fixed b{color:var(--green-dark)}
+
+  .result-col{position:sticky;top:60px}
+  .result{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(39,49,74,.13);position:relative;z-index:45}
+  .r-top{background:var(--green-dark);color:#fff;padding:18px 22px}
+  .r-top .kicker{margin-bottom:2px}
+  .r-brand{float:right;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:#fff;line-height:1;margin-left:12px}
+  .r-brand span{font-weight:500;font-size:12px;color:#BFC6E8;display:block}
+  .r-config{font-size:13px;color:#C8CEE6;line-height:1.5}
+  .r-config strong{color:#fff}
+
+  .r-body{padding:20px 22px 6px}
+  .price-hero{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .price-hero .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5vw,46px);line-height:1;color:var(--green-dark);font-variant-numeric:tabular-nums}
+  .price-hero .per{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:6px}
+  .first-line{font-size:13.5px;color:var(--ink);margin-top:10px;background:var(--fire-tint);border-radius:10px;padding:9px 13px}
+  .first-line b{color:var(--fire-dark)}
+
+  table.cuotas{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:14px}
+  .cuotas th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 4px;border-bottom:1.5px solid var(--line)}
+  .cuotas td{padding:9px 4px;border-bottom:1px solid var(--green-tint);font-variant-numeric:tabular-nums}
+  .cuotas td.val{font-weight:700;color:var(--green-dark);text-align:right;font-size:15px}
+  .cuotas tr.hl td{background:var(--green-tint)}
+
+  .semi-total{margin:14px 0 4px;background:var(--green-tint);border:1.4px dashed var(--green);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--ink);line-height:1.5}
+  .semi-total .st-v{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;color:var(--green-dark);font-variant-numeric:tabular-nums}
+
+  .incluye{font-size:12px;color:var(--ink);margin-top:12px;line-height:1.6;background:var(--green-tint);border-radius:10px;padding:10px 14px}
+  .incluye b{color:var(--green-dark)}
+
+  .ticket{margin:18px -1px 0;position:relative;background:var(--green-dark);color:#fff;padding:16px 22px 18px}
+  .ticket .t-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-light);font-weight:700}
+  .interno-tag{display:inline-block;background:var(--fire);color:#fff;border-radius:6px;padding:2px 8px;font-size:9.5px;font-weight:800;letter-spacing:.1em;vertical-align:middle;margin-left:8px}
+  .ticket code{display:block;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:clamp(12px,1.7vw,14.5px);font-weight:600;color:#fff;margin-top:6px;word-break:break-all;line-height:1.45}
+
+  .msgbox{background:var(--paper);border-radius:16px;padding:18px 20px;margin-top:22px;box-shadow:0 2px 10px rgba(39,49,74,.07)}
+  .msgbox-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .msgbox-head .icon{width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+  .msgbox-head .ttl{font-weight:700;font-size:16px;color:var(--green-dark)}
+  .msgbox-head .sub{font-size:12px;color:var(--muted);margin-left:auto}
+  .name-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .name-input{flex:1;min-width:180px;border:1.6px solid var(--line);border-radius:12px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--ink);transition:border-color .13s ease}
+  .name-input:focus{outline:none;border-color:var(--green)}
+  .name-input::placeholder{color:#99A1B5;font-weight:500}
+  .msg-area{width:100%;min-height:200px;border:1.6px solid var(--line);border-radius:12px;padding:14px;font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:var(--ink);resize:vertical;transition:border-color .13s ease}
+  .msg-area:focus{outline:none;border-color:var(--green)}
+  .msg-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .copy-btn{flex:1;min-width:160px;border:none;border-radius:12px;cursor:pointer;background:var(--green-dark);color:#fff;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:700;padding:13px 0;transition:background .15s ease}
+  .copy-btn:hover{background:var(--green)}
+  .copy-btn.ok{background:var(--fire)}
+  .reset-btn{border:1.6px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;color:var(--muted);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;padding:13px 20px;transition:all .15s ease}
+  .reset-btn:hover{border-color:var(--green);color:var(--green-dark)}
+  .msg-hint{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+  footer{margin-top:26px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intbar"><span class="lock">✦</span> PLANTILLA DE DEMOSTRACIÓN &nbsp;<small>Datos y precios inventados · Reemplazá "Tu Empresa" y los valores por los tuyos.</small></div>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Tu Empresa · Herramienta de cotización</div>
+    <h1>Cotizador de Servicios</h1>
+    <p class="header-sub">Elegí el servicio, armá la propuesta y obtené al instante la cuota, el plan de pago y el código interno.</p>
+    <div class="header-badge">Lista de precios · Demo</div>
+  </header>
+
+  <div class="grid">
+
+    <!-- ================= CONFIGURACIÓN ================= -->
+    <div class="filters" id="filters">
+
+      <div class="fgroup">
+        <div class="fgroup-head"><span class="fnum">1</span><span class="flabel">Servicio</span></div>
+        <div class="chips" role="radiogroup" aria-label="Servicio" data-key="serv">
+          <button class="chip on" data-val="CONS">Consultoría<small>Asesoría y estrategia</small></button>
+          <button class="chip" data-val="IMPL">Implementación<small>Puesta en marcha</small></button>
+          <button class="chip" data-val="SOP">Soporte<small>Mantenimiento mensual</small></button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fgroup-head"><span class="fnum">2</span><span class="flabel">Modalidad</span></div>
+        <div class="chips" role="radiogroup" aria-label="Modalidad" data-key="mod">
+          <button class="chip on" data-val="STD">Estándar<small>Tiempos normales</small></button>
+          <button class="chip" data-val="EXP">Express<small>Entrega acelerada</small></button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fgroup-head"><span class="fnum">3</span><span class="flabel">Tipo de precio / pago</span></div>
+        <div class="chips" role="radiogroup" aria-label="Tipo de precio" data-key="pago">
+          <button class="chip on" data-val="FIJO">Fijo<small>Paquetes armados</small></button>
+          <button class="chip" data-val="DIN">Dinámico<small>Base + adicionales</small></button>
+          <button class="chip" data-val="CUOT">En cuotas<small>6 · 9 · 12 pagos</small></button>
+        </div>
+      </div>
+
+      <div class="fgroup" id="grpPkg">
+        <div class="fgroup-head"><span class="fnum">4</span><span class="flabel">Paquete</span><span class="fhint">Elegí uno</span></div>
+        <div class="chips" role="radiogroup" aria-label="Paquete" data-key="pkg">
+          <button class="chip" data-val="BAS">Básico<small>Solo el servicio</small></button>
+          <button class="chip" data-val="INT">Intermedio<small>+ Capacitación</small></button>
+          <button class="chip on" data-val="FULL">Full<small>+ Capacitación + Soporte 24/7</small></button>
+        </div>
+      </div>
+
+      <div class="fgroup hidden" id="grpAdd">
+        <div class="fgroup-head"><span class="fnum">4</span><span class="flabel">Adicionales</span><span class="fhint">Sumá los que quieras</span></div>
+        <div class="acc-fixed" style="margin-bottom:10px"><b>Base incluida:</b> el servicio con su alcance estándar.</div>
+        <button class="acc-row on" data-add="PRIO" id="addPRIO">
+          <span class="acc-check">✓</span><span class="acc-name">Soporte prioritario 24/7</span><span class="acc-price" id="pricePRIO"></span>
+        </button>
+        <button class="acc-row on" data-add="CAP" id="addCAP">
+          <span class="acc-check">✓</span><span class="acc-name">Capacitación del equipo</span><span class="acc-price" id="priceCAP"></span>
+        </button>
+      </div>
+
+      <div class="fgroup hidden" id="grpCuotas">
+        <div class="fgroup-head"><span class="fnum">5</span><span class="flabel">Cantidad de cuotas</span></div>
+        <div class="chips" role="radiogroup" aria-label="Cuotas" data-key="cuotas">
+          <button class="chip on" data-val="6">6 cuotas</button>
+          <button class="chip" data-val="9">9 cuotas</button>
+          <button class="chip" data-val="12">12 cuotas</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fgroup-head"><span class="fnum" id="descNum">5</span><span class="flabel">Descuentos</span><span class="fhint">Se acumulan</span></div>
+        <button class="acc-row on" data-add="recur" id="addrecur">
+          <span class="acc-check">✓</span><span class="acc-name">Cliente recurrente</span><span class="acc-price">−5%</span>
+        </button>
+        <button class="acc-row on" data-add="antic" id="addantic">
+          <span class="acc-check">✓</span><span class="acc-name">Pago anticipado</span><span class="acc-price">−5%</span>
+        </button>
+        <div class="acc-fixed" id="descInfo" style="margin-top:4px"></div>
+      </div>
+
+    </div>
+
+    <!-- ================= RESULTADO ================= -->
+    <div class="result-col">
+      <div class="result">
+        <div class="r-top">
+          <div class="r-brand">Tu Empresa<span>Propuesta</span></div>
+          <div class="kicker">Resumen de la cotización</div>
+          <div class="r-config" id="configLine"></div>
+        </div>
+        <div class="r-body">
+          <div id="priceHero"></div>
+          <div id="firstArea"></div>
+          <div id="planArea"></div>
+          <div id="semArea"></div>
+          <div class="incluye" id="incluyeLine"></div>
+        </div>
+        <div class="ticket">
+          <span class="t-label">Código interno<span class="interno-tag">DEMO</span></span>
+          <code id="codeOut"></code>
+        </div>
+      </div>
+
+      <div class="msgbox">
+        <div class="msgbox-head">
+          <span class="icon">✉️</span><span class="ttl">Mensaje para el cliente</span>
+          <span class="sub">Editable</span>
+        </div>
+        <div class="name-row">
+          <input class="name-input" id="cliente" type="text" placeholder="Nombre del cliente...">
+        </div>
+        <textarea class="msg-area" id="msgArea" spellcheck="false"></textarea>
+        <div class="msg-actions">
+          <button class="copy-btn" id="copyBtn">Copiar mensaje</button>
+          <button class="reset-btn" id="resetMsg">Regenerar</button>
+        </div>
+        <div class="msg-hint">El precio de lista no se muestra al cliente: solo la propuesta final. Ajustá el texto antes de enviar.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Plantilla de demostración · Tu Empresa — Cotizador de Servicios. Todos los precios, servicios y códigos son inventados a modo de ejemplo.
+  </footer>
+</div>
+
+<script>
+/* ====================== DATOS (INVENTADOS) ====================== */
+const SERV = {
+  CONS:{label:"Consultoría", STD:85000, EXP:110000},
+  IMPL:{label:"Implementación", STD:140000, EXP:175000},
+  SOP :{label:"Soporte", STD:55000, EXP:70000},
+};
+const MODL = {STD:"Estándar", EXP:"Express"};
+const ADD  = {
+  PRIO:{label:"Soporte prioritario 24/7", cuota:18000},
+  CAP :{label:"Capacitación del equipo", cuota:12000},
+};
+const PKG = {
+  BAS :{label:"Básico", add:[]},
+  INT :{label:"Intermedio", add:["CAP"]},
+  FULL:{label:"Full", add:["CAP","PRIO"]},
+};
+const PAGO_LABEL = {FIJO:"Fijo", DIN:"Dinámico", CUOT:"En cuotas"};
+
+/* ====================== ESTADO ====================== */
+const state = { serv:"CONS", mod:"STD", pago:"FIJO", pkg:"FULL",
+  PRIO:true, CAP:true, cuotas:"6", recur:true, antic:true, cliente:"", msgEdited:false };
+
+const $ = s => document.querySelector(s);
+const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
+
+function descPct(){ return (state.recur?5:0) + (state.antic?5:0); }
+function applyDesc(n){ return n * (1 - descPct()/100); }
+function baseCuota(){ return SERV[state.serv][state.mod]; }
+function pkgRaw(pkg){ let c = baseCuota(); PKG[pkg].add.forEach(a=>c+=ADD[a].cuota); return c; }
+function fijoCuota(pkg){ return Math.round(pkgRaw(pkg)*0.97); }   // paquete cerrado: 3% off por bundle
+function dinCuota(){ let c = baseCuota(); if(state.PRIO)c+=ADD.PRIO.cuota; if(state.CAP)c+=ADD.CAP.cuota; return c; }
+
+function incluyeTxt(){
+  const base = SERV[state.serv].label + " (" + MODL[state.mod] + ")";
+  if(state.pago==="DIN"){
+    const sel=[]; if(state.CAP)sel.push(ADD.CAP.label); if(state.PRIO)sel.push(ADD.PRIO.label);
+    return base + (sel.length? " · " + sel.join(" · ") : "");
+  }
+  const extra = PKG[state.pkg].add.map(a=>ADD[a].label);
+  return base + (extra.length? " · " + extra.join(" · ") : "");
+}
+function descSuffix(){ const d=descPct(); return d? "."+ (d===5?"D5":"D10") : ""; }
+function addSuffix(){ let s=""; if(state.PRIO)s+=".PRIO"; if(state.CAP)s+=".CAP"; return s||".BASE"; }
+
+/* ====================== UI SHOW/HIDE ====================== */
+function syncUI(){
+  $("#grpPkg").classList.toggle("hidden", state.pago==="DIN");
+  $("#grpAdd").classList.toggle("hidden", state.pago!=="DIN");
+  $("#grpCuotas").classList.toggle("hidden", state.pago!=="CUOT");
+  $("#descNum").textContent = (state.pago==="DIN") ? "5" : (state.pago==="CUOT" ? "6" : "5");
+  $("#pricePRIO").textContent = "+ " + fmt(ADD.PRIO.cuota) + "/mes";
+  $("#priceCAP").textContent  = "+ " + fmt(ADD.CAP.cuota) + "/mes";
+  // reflejar chips activos
+  document.querySelectorAll('.chips[data-key]').forEach(g=>{
+    const k=g.dataset.key; g.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.val===state[k]));
+  });
+  $("#addPRIO").classList.toggle("on", state.PRIO);
+  $("#addCAP").classList.toggle("on", state.CAP);
+  $("#addrecur").classList.toggle("on", state.recur);
+  $("#addantic").classList.toggle("on", state.antic);
+}
+
+/* ====================== RENDER ====================== */
+function render(){
+  syncUI();
+  const d = descPct();
+  const servTxt = SERV[state.serv].label + " · " + MODL[state.mod];
+  let pkgTxt, cuota, primer, total, incluye = incluyeTxt(), code;
+
+  $("#planArea").innerHTML = "";
+  $("#semArea").innerHTML = "";
+  $("#firstArea").innerHTML = "";
+
+  if(state.pago==="FIJO"){
+    cuota = applyDesc(fijoCuota(state.pkg));
+    primer = Math.round(cuota*0.5);
+    total = primer + cuota*5;
+    pkgTxt = "Fijo · " + PKG[state.pkg].label;
+    code = "TE." + state.serv + "." + state.mod + ".FIJO." + state.pkg + descSuffix();
+    $("#priceHero").innerHTML = '<div class="price-hero"><span class="big">'+fmt(cuota)+'</span><span class="per">por mes</span></div>';
+    $("#firstArea").innerHTML = '<div class="first-line"><b>Primer pago (con descuento):</b> '+fmt(primer)+' &nbsp;·&nbsp; luego '+fmt(cuota)+' por mes.</div>';
+    $("#semArea").innerHTML = '<div class="semi-total">Total estimado 6 meses: <span class="st-v">'+fmt(total)+'</span></div>';
+  } else if(state.pago==="DIN"){
+    cuota = applyDesc(dinCuota());
+    primer = Math.round(cuota*0.5);
+    total = primer + cuota*5;
+    pkgTxt = "Dinámico";
+    code = "TE." + state.serv + "." + state.mod + ".DIN" + addSuffix() + descSuffix();
+    $("#priceHero").innerHTML = '<div class="price-hero"><span class="big">'+fmt(cuota)+'</span><span class="per">por mes</span></div>';
+    $("#firstArea").innerHTML = '<div class="first-line"><b>Primer pago (con descuento):</b> '+fmt(primer)+' &nbsp;·&nbsp; luego '+fmt(cuota)+' por mes.</div>';
+    $("#semArea").innerHTML = '<div class="semi-total">Total estimado 6 meses: <span class="st-v">'+fmt(total)+'</span></div>';
+  } else { // CUOT
+    pkgTxt = "En cuotas · " + PKG[state.pkg].label;
+    const base6 = fijoCuota(state.pkg)*6;
+    const plans = { "6":base6, "9":Math.round(base6*1.05), "12":Math.round(base6*1.10) };
+    const n = state.cuotas;
+    total = applyDesc(plans[n]);
+    cuota = total / parseInt(n,10);
+    code = "TE." + state.serv + "." + state.mod + ".CUOT." + state.pkg + "." + n + descSuffix();
+    $("#priceHero").innerHTML = '<div class="price-hero"><span class="big">'+fmt(cuota)+'</span><span class="per">por cuota ('+n+' pagos)</span></div>';
+    let rows = '<table class="cuotas"><thead><tr><th>Plan</th><th style="text-align:right">Valor de la cuota</th></tr></thead><tbody>';
+    ["6","9","12"].forEach(k=>{
+      const t = applyDesc(plans[k]);
+      rows += '<tr class="'+(k===n?'hl':'')+'"><td>'+k+' cuotas</td><td class="val">'+fmt(t/parseInt(k,10))+'</td></tr>';
+    });
+    rows += '</tbody></table>';
+    $("#planArea").innerHTML = rows;
+    $("#semArea").innerHTML = '<div class="semi-total">Total del proyecto: <span class="st-v">'+fmt(total)+'</span></div>';
+  }
+
+  // config line
+  const bits = ['<strong>'+servTxt+'</strong>', '<strong>'+pkgTxt+'</strong>'];
+  if(d) bits.push('Descuento '+d+'%');
+  $("#configLine").innerHTML = bits.join(" · ");
+
+  // incluye
+  $("#incluyeLine").innerHTML = '<b>Incluye:</b> ' + incluye + '.';
+
+  // descuento info
+  $("#descInfo").innerHTML = d ? '<b>Descuento aplicado:</b> '+d+'% sobre el precio de lista.' : 'Sin descuentos: precio de lista.';
+
+  // código
+  $("#codeOut").textContent = code;
+
+  // mensaje
+  if(!state.msgEdited) $("#msgArea").value = buildMsg(cuota, primer, total);
+}
+
+function buildMsg(cuota, primer, total){
+  const nombre = state.cliente ? state.cliente : "¡Hola!";
+  const serv = SERV[state.serv].label + " (" + MODL[state.mod] + ")";
+  let L = [];
+  L.push(nombre + (state.cliente ? "," : ""));
+  L.push("");
+  L.push("Gracias por tu interés en nuestro servicio de " + serv + ". Te paso la propuesta:");
+  L.push("");
+  if(state.pago==="CUOT"){
+    L.push("✅ *" + state.cuotas + " pagos de " + fmt(cuota) + "*");
+    L.push("💳 Total del proyecto: " + fmt(total));
+  } else {
+    L.push("✅ *" + fmt(cuota) + " por mes*");
+    L.push("🎁 Primer pago con descuento: " + fmt(primer));
+  }
+  L.push("");
+  L.push("Incluye: " + incluyeTxt() + ".");
+  L.push("");
+  L.push("Quedo a disposición para avanzar cuando quieras.");
+  L.push("Tu Empresa");
+  return L.join("\n");
+}
+
+/* ====================== EVENTOS ====================== */
+document.querySelectorAll('.chips[data-key]').forEach(group=>{
+  group.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip'); if(!btn || btn.disabled) return;
+    state[group.dataset.key] = btn.dataset.val;
+    state.msgEdited = false;
+    render();
+  });
+});
+['PRIO','CAP','recur','antic'].forEach(key=>{
+  $("#add"+key).addEventListener('click', ()=>{ state[key] = !state[key]; state.msgEdited=false; render(); });
+});
+$("#cliente").addEventListener('input', e=>{ state.cliente = e.target.value; state.msgEdited=false; render(); });
+$("#msgArea").addEventListener('input', ()=>{ state.msgEdited = true; });
+$("#resetMsg").addEventListener('click', ()=>{ state.msgEdited=false; render(); });
+$("#copyBtn").addEventListener('click', ()=>{
+  const ta = $("#msgArea"); ta.select();
+  navigator.clipboard && navigator.clipboard.writeText(ta.value).catch(()=>{});
+  try{ document.execCommand('copy'); }catch(e){}
+  const b=$("#copyBtn"); const t=b.textContent; b.textContent="¡Copiado!"; b.classList.add('ok');
+  setTimeout(()=>{ b.textContent=t; b.classList.remove('ok'); }, 1400);
+});
+
+render();
+</script>
+</body>
+</html>

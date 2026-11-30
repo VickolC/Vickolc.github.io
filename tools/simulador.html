@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Objeciones · Tu Empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green-dark:#27314A;--green:#4F46E5;--green-light:#818CF8;--green-tint:#EEF0FB;--fire:#0D9488;--fire-dark:#0F766E;--fire-tint:#E6F4F2;--ban:#B23A2E;--ban-tint:#FBEAE8;--ink:#1E2433;--muted:#5A6377;--line:#DDE2EC;--paper:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--green-tint);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+  .app{width:100%;max-width:720px;padding:52px 16px 48px}
+  .intbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--green);color:#fff;text-align:center;padding:8px 16px;font-size:12.5px;font-weight:700}
+  .intbar small{font-weight:500;opacity:.9}
+  header{background:var(--green-dark);border-radius:18px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+  header::after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:var(--green);opacity:.45}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-light);margin-bottom:6px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(23px,4vw,31px);line-height:1.08;position:relative;z-index:1}
+  .sub{margin-top:8px;font-size:13.5px;color:#C8CEE6;position:relative;z-index:1;max-width:560px}
+  .card{background:var(--paper);border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(39,49,74,.07);margin-bottom:14px}
+  .btn{border:none;border-radius:12px;background:var(--green-dark);color:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;padding:14px 24px;cursor:pointer;transition:background .15s ease}
+  .btn:hover{background:var(--green)}
+  .prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12px;font-weight:600;color:var(--muted)}
+  .prog-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .prog-fill{height:100%;background:var(--green);border-radius:999px;transition:width .3s ease}
+  .bubble{background:var(--green-tint);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:15px;color:var(--ink);line-height:1.5;margin-bottom:6px}
+  .bubble .who{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+  .opt{display:block;width:100%;text-align:left;border:1.6px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin-top:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .13s ease;line-height:1.45}
+  .opt:hover:not(:disabled){border-color:var(--green);background:var(--green-tint)}
+  .opt:disabled{cursor:default}
+  .opt.good{border-color:var(--green);background:var(--green-tint)}
+  .opt.bad{border-color:var(--ban);background:var(--ban-tint)}
+  .fb{margin-top:14px;border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.55}
+  .fb.ok{background:var(--fire-tint);border-left:3px solid var(--fire)}
+  .fb.no{background:var(--ban-tint);border-left:3px solid var(--ban)}
+  .fb b{color:var(--green-dark)}
+  .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .big-score{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:46px;color:var(--green-dark);line-height:1}
+  footer{margin-top:18px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="intbar"><span>✦ PLANTILLA DE DEMOSTRACIÓN</span> &nbsp;<small>Objeciones y respuestas de ejemplo · editables.</small></div>
+<div class="app">
+  <header>
+    <div class="kicker">Tu Empresa · Capacitación comercial</div>
+    <h1>Simulador de Objeciones</h1>
+    <p class="sub">Practicá cómo responder a lo que más escuchás de los clientes. Elegí la mejor respuesta y recibí feedback al instante.</p>
+  </header>
+
+  <div id="screen"></div>
+
+  <footer>Plantilla de demostración · Tu Empresa. Las objeciones, respuestas y devoluciones son ejemplos editables.</footer>
+</div>
+
+<script>
+const CASES = [
+  { obj:"Está muy caro.",
+    opts:[
+      {t:"Entiendo. ¿Caro comparado con qué? Así te muestro qué incluye y por qué conviene.", good:true},
+      {t:"Es el precio de lista, no puedo hacer nada.", good:false},
+      {t:"Dale, te hago un descuento ya mismo.", good:false},
+    ],
+    why:"Lo mejor es indagar antes de justificar o ceder: entender con qué lo compara te deja mostrar valor en vez de bajar el precio."},
+  { obj:"Lo tengo que pensar.",
+    opts:[
+      {t:"¡Dale! ¿Qué es puntualmente lo que querés terminar de definir? Capaz lo vemos ahora.", good:true},
+      {t:"Ok, avisame cuando lo decidas.", good:false},
+      {t:"Si no decidís hoy, perdés la promoción.", good:false},
+    ],
+    why:"\"Lo voy a pensar\" casi siempre esconde una duda concreta. Preguntar qué falta definir te permite resolverla en el momento, sin presionar."},
+  { obj:"Ahora no es un buen momento.",
+    opts:[
+      {t:"Entiendo. ¿El tema es el timing o la propuesta en sí? Según eso vemos cómo seguir.", good:true},
+      {t:"Bueno, te escribo en unos meses entonces.", good:false},
+      {t:"Es ahora o nunca, después no te lo puedo asegurar.", good:false},
+    ],
+    why:"Conviene separar si el problema es el momento o la oferta. Así sabés si agendar un seguimiento o trabajar la propuesta."},
+  { obj:"Lo quiero comparar con otra opción.",
+    opts:[
+      {t:"Me parece bien comparar. ¿Querés que te arme un cuadro con los puntos clave para decidir más fácil?", good:true},
+      {t:"Nosotros somos mejores, no hay con qué compararnos.", good:false},
+      {t:"Bueno, cualquier cosa me avisás.", good:false},
+    ],
+    why:"Acompañar la comparación (en vez de evitarla o descalificar al otro) genera confianza y te posiciona como asesor, no como vendedor."},
+  { obj:"No tengo el presupuesto ahora.",
+    opts:[
+      {t:"Gracias por la sinceridad. ¿Vemos un plan en cuotas o una versión más acotada que entre en tu presupuesto?", good:true},
+      {t:"Es lo que vale, no lo puedo bajar.", good:false},
+      {t:"Pedí un préstamo y lo resolvés.", good:false},
+    ],
+    why:"Ante una barrera real de presupuesto, ofrecer alternativas (financiación o una versión menor) mantiene viva la oportunidad sin regalar el precio."},
+];
+
+let idx = 0, score = 0, answered = false;
+const S = document.getElementById('screen');
+
+function intro(){
+  answered = false;
+  S.innerHTML = '<div class="card"><h3 style="font-family:\'Bricolage Grotesque\';font-size:19px;font-weight:800;color:var(--green-dark);margin-bottom:8px">Entrená tu manejo de objeciones</h3>'
+    + '<p style="font-size:14px;color:var(--muted);line-height:1.6">Vas a ver '+CASES.length+' objeciones frecuentes. En cada una, elegí la respuesta que mejor hace avanzar la conversación. Al final vas a ver tu puntaje.</p>'
+    + '<div class="row"><button class="btn" onclick="start()">Empezar</button></div></div>';
+}
+function start(){ idx=0; score=0; render(); }
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t; } }
+
+function render(){
+  answered = false;
+  const c = CASES[idx];
+  shuffle(c.opts);
+  const pct = Math.round((idx)/CASES.length*100);
+  let html = '<div class="prog"><span>Objeción '+(idx+1)+' de '+CASES.length+'</span><div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div></div>';
+  html += '<div class="card"><div class="bubble"><div class="who">El cliente dice</div>'+c.obj+'</div>';
+  html += '<div id="opts">';
+  c.opts.forEach(function(o,i){ html += '<button class="opt" onclick="choose('+i+')">'+o.t+'</button>'; });
+  html += '</div><div id="fb"></div></div>';
+  S.innerHTML = html;
+}
+
+function choose(i){
+  if(answered) return; answered = true;
+  const c = CASES[idx];
+  const btns = document.querySelectorAll('#opts .opt');
+  btns.forEach(function(b,j){ b.disabled=true; if(c.opts[j].good) b.classList.add('good'); });
+  const good = c.opts[i].good;
+  if(good) score++; else btns[i].classList.add('bad');
+  const fb = document.getElementById('fb');
+  fb.innerHTML = '<div class="fb '+(good?'ok':'no')+'">'+(good?'<b>¡Buena respuesta!</b> ':'<b>Se puede mejorar.</b> ')+c.why
+    + '</div><div class="row"><button class="btn" onclick="next()">'+(idx<CASES.length-1?'Siguiente objeción':'Ver resultado')+'</button></div>';
+}
+
+function next(){ if(idx<CASES.length-1){ idx++; render(); } else summary(); }
+
+function summary(){
+  const pct = Math.round(score/CASES.length*100);
+  let msg = pct>=80 ? "¡Excelente manejo! Estás para dar el ejemplo al equipo." : pct>=50 ? "Vas bien. Repasá las devoluciones y volvé a intentar." : "Hay margen para crecer. Practicá de nuevo con calma.";
+  S.innerHTML = '<div class="card" style="text-align:center">'
+    + '<div class="kicker" style="color:var(--green)">Resultado</div>'
+    + '<div class="big-score">'+score+' / '+CASES.length+'</div>'
+    + '<p style="font-size:15px;color:var(--muted);margin:10px 0 4px">Respuestas ideales elegidas: <b style="color:var(--green-dark)">'+pct+'%</b></p>'
+    + '<p style="font-size:14px;color:var(--ink);line-height:1.6;margin-top:6px">'+msg+'</p>'
+    + '<div class="row" style="justify-content:center"><button class="btn" onclick="start()">Volver a practicar</button></div></div>';
+}
+
+intro();
+</script>
+</body>
+</html>

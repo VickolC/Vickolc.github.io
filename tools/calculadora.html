@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora · Tu Empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green-dark:#27314A;--green:#4F46E5;--green-light:#818CF8;--green-tint:#EEF0FB;--fire:#0D9488;--fire-dark:#0F766E;--fire-tint:#E6F4F2;--ban:#B23A2E;--ban-tint:#FBEAE8;--ink:#1E2433;--muted:#5A6377;--line:#DDE2EC;--paper:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--green-tint);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+  .app{width:100%;max-width:720px;padding:52px 16px 48px}
+  .intbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--green);color:#fff;text-align:center;padding:8px 16px;font-size:12.5px;font-weight:700}
+  .intbar small{font-weight:500;opacity:.9}
+  header{background:var(--green-dark);border-radius:18px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+  header::after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:var(--green);opacity:.45}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-light);margin-bottom:6px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(23px,4vw,31px);line-height:1.08;position:relative;z-index:1}
+  .sub{margin-top:8px;font-size:13.5px;color:#C8CEE6;position:relative;z-index:1;max-width:560px}
+  .card{background:var(--paper);border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(39,49,74,.07);margin-bottom:14px}
+  .card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--green-dark);margin-bottom:14px}
+  .modes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .mode{flex:1;min-width:140px;border:1.6px solid var(--line);border-radius:12px;background:#fff;padding:12px 10px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .13s ease;text-align:center}
+  .mode small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
+  .mode:hover{border-color:var(--green)}
+  .mode.on{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+  .mode.on small{color:#BFC6E8}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .field .hint{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:4px}
+  .inwrap{display:flex;align-items:center;border:1.6px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .13s ease}
+  .inwrap:focus-within{border-color:var(--green)}
+  .inwrap .pfx{padding:0 12px;color:var(--muted);font-weight:700;font-size:14px;background:var(--green-tint);align-self:stretch;display:flex;align-items:center}
+  .inwrap .sfx{padding:0 12px;color:var(--muted);font-weight:700;font-size:14px}
+  .inwrap input{flex:1;border:none;padding:12px 14px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--ink);outline:none;width:100%;min-width:0}
+  .cline{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+  .cline input.lbl{flex:1;min-width:0;border:1.6px solid var(--line);border-radius:12px;padding:11px 12px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);outline:none}
+  .cline input.lbl:focus{border-color:var(--green)}
+  .cline .amt{width:150px;flex:none}
+  .cline .amt .inwrap{width:100%}
+  .cline .x{width:32px;height:32px;flex:none;border:none;background:transparent;color:var(--muted);border-radius:8px;cursor:pointer;font-size:16px}
+  .cline .x:hover{background:var(--ban-tint);color:var(--ban)}
+  .add-line{border:1.5px dashed var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:9px;width:100%;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;margin-top:2px}
+  .add-line:hover{border-color:var(--green);color:var(--green-dark)}
+  .result{background:var(--green-dark);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px}
+  .result .rlbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light)}
+  .result .rbig{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:6px 0;font-variant-numeric:tabular-nums}
+  .result .rsub{font-size:13.5px;color:#C8CEE6;line-height:1.6}
+  .result .rsub b{color:#fff}
+  .pill{display:inline-block;background:var(--fire);color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin-top:10px}
+  .bars{margin-top:4px}
+  .bar-row{margin-bottom:12px}
+  .bar-row .bl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .bar{height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;transition:width .35s ease}
+  .fill.now{background:var(--muted)} .fill.te{background:var(--green)}
+  .brk{display:flex;justify-content:space-between;font-size:13px;color:var(--ink);padding:7px 0;border-bottom:1px solid var(--green-tint)}
+  .brk:last-child{border-bottom:none;font-weight:700;color:var(--green-dark)}
+  .brk .v{font-variant-numeric:tabular-nums}
+  footer{margin-top:18px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="intbar"><span>✦ PLANTILLA DE DEMOSTRACIÓN</span> &nbsp;<small>Tres calculadoras en una · valores de ejemplo editables.</small></div>
+<div class="app">
+  <header>
+    <div class="kicker">Tu Empresa · Simulador</div>
+    <h1>Calculadora</h1>
+    <p class="sub">Elegí qué querés calcular. Cambiá los valores y el resultado se actualiza solo.</p>
+  </header>
+
+  <div class="card">
+    <div class="modes">
+      <button class="mode on" data-m="ahorro" onclick="setMode('ahorro')">Ahorro<small>vs. tu opción actual</small></button>
+      <button class="mode" data-m="comision" onclick="setMode('comision')">Comisiones<small>del equipo de ventas</small></button>
+      <button class="mode" data-m="precio" onclick="setMode('precio')">Precio de venta<small>según tus costos</small></button>
+    </div>
+    <div id="panel"></div>
+  </div>
+
+  <footer>Plantilla de demostración · Tu Empresa. Valores de ejemplo; reemplazá los campos por los de tu caso.</footer>
+</div>
+
+<script>
+const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
+const val = id => { const e=document.getElementById(id); if(!e) return 0; const v=parseFloat(e.value); return isNaN(v)||v<0?0:v; };
+let mode = 'ahorro';
+let costLines = [
+  {label:"Materiales / insumos", amount:4000},
+  {label:"Mano de obra", amount:3000},
+  {label:"Servicios", amount:1200},
+  {label:"Costos fijos", amount:1800},
+];
+
+function setMode(m){ mode=m; document.querySelectorAll('.mode').forEach(function(b){ b.classList.toggle('on', b.dataset.m===m); }); renderPanel(); }
+
+function renderPanel(){
+  if(mode==='ahorro') panelAhorro();
+  else if(mode==='comision') panelComision();
+  else panelPrecio();
+}
+
+/* ---------- AHORRO ---------- */
+function panelAhorro(){
+  document.getElementById('panel').innerHTML =
+    '<h3>Ahorro frente a tu opción actual</h3>'
+    + field('Operaciones por mes','', 'a_cant','500','La cantidad de veces que usás el servicio al mes.')
+    + field('Costo actual por operación','$','a_act','1200','')
+    + field('Costo con Tu Empresa por operación','$','a_nue','850','')
+    + '<div class="result"><div class="rlbl">Ahorrás por mes</div><div class="rbig" id="r1">$0</div>'
+    + '<div class="rsub">Equivale a <b id="r2">$0</b> al año.</div><div class="pill" id="r3">0% de ahorro</div></div>'
+    + '<div class="bars"><div class="bar-row"><div class="bl"><span>Hoy</span><span id="vnow">$0</span></div><div class="bar"><div class="fill now" id="bnow"></div></div></div>'
+    + '<div class="bar-row"><div class="bl"><span>Con Tu Empresa</span><span id="vte">$0</span></div><div class="bar"><div class="fill te" id="bte"></div></div></div></div>';
+  ['a_cant','a_act','a_nue'].forEach(bindCalc);
+  calcAhorro();
+}
+function calcAhorro(){
+  const c=val('a_cant'), a=val('a_act'), n=val('a_nue');
+  const now=c*a, te=c*n, ah=Math.max(0,now-te), pct= now>0?Math.round((now-te)/now*100):0;
+  set('r1',fmt(ah)); set('r2',fmt(ah*12)); document.getElementById('r3').textContent=(pct>0?pct:0)+"% de ahorro";
+  set('vnow',fmt(now)); set('vte',fmt(te));
+  const mx=Math.max(now,te,1);
+  document.getElementById('bnow').style.width=(now/mx*100)+"%";
+  document.getElementById('bte').style.width=(te/mx*100)+"%";
+  const p=document.getElementById('r3'); p.style.background=pct>0?"var(--fire)":"var(--muted)";
+}
+
+/* ---------- COMISIONES ---------- */
+function panelComision(){
+  document.getElementById('panel').innerHTML =
+    '<h3>Comisión del vendedor</h3>'
+    + field('Ventas del mes','$','c_ventas','800000','')
+    + field('Comisión base','','c_base','5','% sobre el total vendido.', '%')
+    + field('Meta de ventas (opcional)','$','c_meta','600000','Si no hay meta, dejá 0.')
+    + field('Comisión extra sobre lo que supera la meta','','c_extra','3','Se aplica solo al excedente.', '%')
+    + '<div class="result"><div class="rlbl">Comisión total del mes</div><div class="rbig" id="rc">$0</div>'
+    + '<div class="rsub" id="rcsub"></div></div>'
+    + '<div class="card" style="box-shadow:none;padding:4px 2px;margin:0"><div class="brk"><span>Comisión base</span><span class="v" id="cb">$0</span></div>'
+    + '<div class="brk"><span>Comisión por superar la meta</span><span class="v" id="ce">$0</span></div>'
+    + '<div class="brk"><span>Total</span><span class="v" id="ct">$0</span></div></div>';
+  ['c_ventas','c_base','c_meta','c_extra'].forEach(bindCalc);
+  calcComision();
+}
+function calcComision(){
+  const ventas=val('c_ventas'), base=val('c_base'), meta=val('c_meta'), extra=val('c_extra');
+  const cBase=ventas*base/100;
+  const exc= (meta>0 && ventas>meta) ? (ventas-meta) : 0;
+  const cExtra=exc*extra/100;
+  const tot=cBase+cExtra;
+  set('rc',fmt(tot)); set('cb',fmt(cBase)); set('ce',fmt(cExtra)); set('ct',fmt(tot));
+  const tasa= ventas>0 ? (tot/ventas*100) : 0;
+  document.getElementById('rcsub').innerHTML = 'Representa un <b>'+ (Math.round(tasa*10)/10) +'%</b> de lo vendido'+ (exc>0? ', con bono por superar la meta.' : '.');
+}
+
+/* ---------- PRECIO DE VENTA ---------- */
+function panelPrecio(){
+  let lines='';
+  costLines.forEach(function(l,i){
+    lines += '<div class="cline"><input class="lbl" value="'+escAttr(l.label)+'" oninput="costLines['+i+'].label=this.value">'
+      + '<div class="amt"><div class="inwrap"><span class="pfx">$</span><input type="number" min="0" value="'+l.amount+'" oninput="costLines['+i+'].amount=parseFloat(this.value)||0;calcPrecio()"></div></div>'
+      + '<button class="x" title="Quitar" onclick="delLine('+i+')">×</button></div>';
+  });
+  document.getElementById('panel').innerHTML =
+    '<h3>Precio de venta según tus costos</h3>'
+    + '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Cargá tus costos (podés renombrarlos, agregar o quitar) y el margen de ganancia que querés.</div>'
+    + lines
+    + '<button class="add-line" onclick="addLine()">+ Agregar costo</button>'
+    + '<div style="height:12px"></div>'
+    + field('Margen de ganancia','','p_margen','40','Sobre el costo total.', '%')
+    + field('Unidades a producir','','p_unid','1','Para obtener el precio por unidad.')
+    + '<div class="result"><div class="rlbl">Precio de venta sugerido</div><div class="rbig" id="rp">$0</div>'
+    + '<div class="rsub" id="rpsub"></div></div>'
+    + '<div class="card" style="box-shadow:none;padding:4px 2px;margin:0"><div class="brk"><span>Costo total</span><span class="v" id="pcosto">$0</span></div>'
+    + '<div class="brk"><span>Ganancia</span><span class="v" id="pgan">$0</span></div>'
+    + '<div class="brk"><span>Precio de venta</span><span class="v" id="pventa">$0</span></div></div>';
+  ['p_margen','p_unid'].forEach(bindCalc);
+  calcPrecio();
+}
+function calcPrecio(){
+  const costo=costLines.reduce(function(s,l){return s+(parseFloat(l.amount)||0);},0);
+  const margen=val('p_margen'), unid=Math.max(1,val('p_unid')||1);
+  const precio=costo*(1+margen/100);
+  const gan=precio-costo;
+  set('rp',fmt(precio));
+  set('pcosto',fmt(costo)); set('pgan',fmt(gan)); set('pventa',fmt(precio));
+  let sub='Ganás <b>'+fmt(gan)+'</b> ('+(margen||0)+'% sobre el costo).';
+  if(unid>1) sub += ' Precio por unidad: <b>'+fmt(precio/unid)+'</b>.';
+  document.getElementById('rpsub').innerHTML=sub;
+}
+function addLine(){ costLines.push({label:"Nuevo costo",amount:0}); panelPrecio(); }
+function delLine(i){ costLines.splice(i,1); panelPrecio(); }
+
+/* ---------- helpers ---------- */
+function field(label,pfx,id,def,hint,sfx){
+  return '<div class="field"><label>'+label+'</label><div class="inwrap">'
+    + (pfx?'<span class="pfx">'+pfx+'</span>':'')
+    + '<input type="number" min="0" id="'+id+'" value="'+def+'">'
+    + (sfx?'<span class="sfx">'+sfx+'</span>':'')
+    + '</div>'+(hint?'<div class="hint">'+hint+'</div>':'')+'</div>';
+}
+function bindCalc(id){ const e=document.getElementById(id); if(e) e.addEventListener('input', renderCalc); }
+function renderCalc(){ if(mode==='ahorro') calcAhorro(); else if(mode==='comision') calcComision(); else calcPrecio(); }
+function set(id,v){ const e=document.getElementById(id); if(e) e.textContent=v; }
+function escAttr(s){ return String(s).replace(/"/g,'&quot;'); }
+
+renderPanel();
+</script>
+</body>
+</html>
