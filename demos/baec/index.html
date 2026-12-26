@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BAEC | Buenos Aires English Centre, Flores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0b4f8a;--azul-osc:#08355d;--rojo:#e0242b;--crema:#f7f3ec;--tinta:#1c2430;--gris:#5b6673;--blanco:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55}
+a{color:inherit}
+.demo{background:var(--tinta);color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+.demo b{color:#ffd166}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(247,243,236,.92);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid #e6dfd3}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.burbuja{background:var(--azul);color:#fff;font-weight:800;font-size:17px;letter-spacing:.5px;padding:7px 13px;border-radius:20px 20px 20px 4px}
+.burbuja span{color:#ff6b70}
+.logo small{font-size:13px;color:var(--gris);line-height:1.2}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rojo);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;font-size:15px;border:0}
+.btn.sec{background:transparent;color:var(--azul-osc);border:2px solid var(--azul-osc)}
+.btn.chico{padding:9px 16px;font-size:14px}
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:stretch}
+.etiqueta{display:inline-block;background:#fff;border:1px solid #e6dfd3;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--azul)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-1.5px;margin:18px 0}
+h1 em{font-style:normal;color:var(--rojo)}
+.hero p.bajada{font-size:19px;color:var(--gris);max-width:540px;margin-bottom:26px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--azul);color:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.panel h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+.panel .dato{font-size:20px;font-weight:600}
+.estrellas{display:flex;align-items:baseline;gap:10px}
+.estrellas b{font-family:Fraunces,serif;font-size:56px;line-height:1}
+.inscripcion{background:var(--rojo);border-radius:16px;padding:16px}
+.inscripcion b{display:block;font-size:20px}
+.bloques{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.bloque{background:#fff;border-radius:20px;padding:22px;border:1px solid #ece5d8}
+.bloque .num{font-family:Fraunces,serif;font-size:34px;font-weight:800;color:var(--azul)}
+.bloque p{color:var(--gris);font-size:14px}
+section{padding:64px 0}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.8px;margin-bottom:12px}
+.intro{color:var(--gris);font-size:17px;max-width:620px;margin-bottom:32px}
+.cursos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.curso{background:#fff;border-radius:22px;padding:24px;border:1px solid #ece5d8;display:flex;flex-direction:column;gap:10px}
+.curso .icono{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
+.curso h3{font-size:20px}
+.curso p{color:var(--gris);font-size:14px;flex:1}
+.curso a{font-weight:600;color:var(--azul);font-size:14px;text-decoration:none}
+.c1 .icono{background:#f4a259}.c2 .icono{background:#4fb286}.c3 .icono{background:#7b6cf6}.c4 .icono{background:var(--azul)}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.extra{background:var(--azul-osc);color:#fff;border-radius:22px;padding:24px}
+.extra p{opacity:.8;font-size:14px;margin-top:6px}
+.familias{background:#fff}
+.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.lista{list-style:none;display:grid;gap:14px}
+.lista li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.lista li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--rojo) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='white' stroke-width='3' d='M6 12l4 4 8-8'/></svg>") center/14px no-repeat;margin-top:2px}
+.foto{border-radius:24px;min-height:320px;background:linear-gradient(135deg,#0b4f8a,#3a86c8);display:grid;place-items:center;color:#fff;text-align:center;padding:24px;font-size:15px;opacity:.95}
+.opiniones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.opinion{background:#fff;border-radius:22px;padding:26px;border:1px solid #ece5d8}
+.opinion p{font-family:Fraunces,serif;font-size:19px;line-height:1.35;margin-bottom:14px}
+.opinion span{color:var(--gris);font-size:14px}
+.faq details{background:#fff;border:1px solid #ece5d8;border-radius:16px;padding:18px 20px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;font-size:16px}
+.faq details p{color:var(--gris);margin-top:10px}
+.cta{background:var(--rojo);color:#fff;border-radius:28px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0}
+.cta .btn{background:#fff;color:var(--rojo)}
+footer{padding:40px 0 90px;color:var(--gris);font-size:14px}
+.foot{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.foot b{display:block;color:var(--tinta);margin-bottom:6px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:15px;z-index:20}
+@media (max-width:900px){
+ .nav ul{display:none}
+ .hero-grid,.fam-grid{grid-template-columns:1fr}
+ .bloques,.cursos{grid-template-columns:1fr 1fr}
+ .extras,.opiniones{grid-template-columns:1fr}
+ .foot{grid-template-columns:1fr 1fr}
+ .cta{padding:32px}
+}
+@media (max-width:520px){.bloques,.cursos{grid-template-columns:1fr}.logo small{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Propuesta de diseño hecha por <b>VickolLab</b> para BAEC · vickol.com.ar</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#"><div class="burbuja">BA<span>E</span>C</div><small>Buenos Aires<br>English Centre</small></a>
+  <ul>
+   <li><a href="#cursos">Cursos</a></li>
+   <li><a href="#familias">Familias</a></li>
+   <li><a href="#opiniones">Opiniones</a></li>
+   <li><a href="#preguntas">Preguntas</a></li>
+  </ul>
+  <a class="btn chico" href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20info%20para%20inscribirme%20en%20BAEC" target="_blank">Inscribirme</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <span class="etiqueta">Inglés en Flores desde hace más de 20 años</span>
+    <h1>Aprender inglés para <em>hablarlo</em> de verdad.</h1>
+    <p class="bajada">Cursos para kinder, niños, adolescentes y adultos, clases de apoyo y preparación de exámenes internacionales. Grupos cercanos y docentes que acompañan cada paso.</p>
+    <div class="acciones">
+     <a class="btn" href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20reservar%20un%20lugar%20para%202026" target="_blank">Reservar mi lugar 2026</a>
+     <a class="btn sec" href="#cursos">Ver cursos</a>
+    </div>
+   </div>
+   <aside class="panel">
+    <div>
+     <h3>Lo que dicen en Google</h3>
+     <div class="estrellas"><b>4,9</b><span>de 5 · 94 reseñas</span></div>
+    </div>
+    <div>
+     <h3>Horario de atención</h3>
+     <div class="dato">Lunes a viernes de 12 a 20 h</div>
+    </div>
+    <div>
+     <h3>Dónde estamos</h3>
+     <div class="dato">Fray Cayetano Rodríguez 556, Flores</div>
+    </div>
+    <div class="inscripcion"><b>Inscripción 2026 abierta</b>No te quedes sin tu lugar.</div>
+   </aside>
+  </div>
+  <div class="bloques">
+   <div class="bloque"><div class="num">+20</div><p>años enseñando inglés en el barrio</p></div>
+   <div class="bloque"><div class="num">4</div><p>etapas: kinder, niños, adolescentes y adultos</p></div>
+   <div class="bloque"><div class="num">2</div><p>libros por nivel, guía complementaria y actividades extra</p></div>
+   <div class="bloque"><div class="num">%</div><p>promociones y descuento por hermanos</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="cursos">
+ <div class="wrap">
+  <h2>Un curso para cada edad</h2>
+  <p class="intro">Nuestro objetivo principal es la comunicación: que cada estudiante se exprese en inglés con fluidez y seguridad, tanto al hablar como al escribir.</p>
+  <div class="cursos">
+   <div class="curso c1"><div class="icono">K</div><h3>Kinder</h3><p>Primer contacto con el idioma a través del juego, canciones y proyectos.</p><a href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20info%20del%20curso%20Kinder" target="_blank">Consultar horarios</a></div>
+   <div class="curso c2"><div class="icono">N</div><h3>Niños</h3><p>Lectura, escritura y conversación con material propio y actividades extra.</p><a href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20info%20del%20curso%20para%20ni%C3%B1os" target="_blank">Consultar horarios</a></div>
+   <div class="curso c3"><div class="icono">A</div><h3>Adolescentes</h3><p>Más práctica oral, comprensión de textos y preparación para exámenes.</p><a href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20info%20del%20curso%20para%20adolescentes" target="_blank">Consultar horarios</a></div>
+   <div class="curso c4"><div class="icono">+</div><h3>Adultos</h3><p>Inglés para viajar, trabajar o retomar lo que quedó pendiente.</p><a href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20info%20del%20curso%20para%20adultos" target="_blank">Consultar horarios</a></div>
+  </div>
+  <div class="extras">
+   <div class="extra"><b>Clases de apoyo</b><p>¡No te lleves inglés! Refuerzo para la escuela durante el año y antes de las mesas.</p></div>
+   <div class="extra"><b>Exámenes internacionales</b><p>Preparación para rendir y certificar el nivel con acompañamiento docente.</p></div>
+   <div class="extra"><b>Traducción y capacitación docente</b><p>Servicio de traducción BAEC y formación para profesores de inglés.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="familias" class="familias">
+ <div class="wrap fam-grid">
+  <div>
+   <h2>Para las familias</h2>
+   <p class="intro">Sabemos que las decisiones las toman ustedes. Por eso les contamos todo con claridad desde el primer día.</p>
+   <ul class="lista">
+    <li>Seguimiento de cada estudiante a lo largo del año</li>
+    <li>Proyectos anuales que combinan inglés, cultura y creatividad</li>
+    <li>Descuento por hermanos y promociones de inscripción</li>
+    <li>Atención por WhatsApp para consultas rápidas</li>
+   </ul>
+  </div>
+  <div class="foto">Acá van sus fotos de clases y proyectos<br>(las mismas que ya usan en su web y su Instagram)</div>
+ </div>
+</section>
+
+<section id="opiniones">
+ <div class="wrap">
+  <h2>Gracias por confiar en BAEC</h2>
+  <p class="intro">Algunas palabras de quienes pasaron por nuestras aulas.</p>
+  <div class="opiniones">
+   <div class="opinion"><p>"Excelente trato con los niños y su desarrollo. Atentas en sus pasos."</p><span>Mamá de alumnos</span></div>
+   <div class="opinion"><p>"Gracias por la dedicación, entusiasmo y amor brindado a lo largo de todos estos años."</p><span>Mamá de alumno</span></div>
+   <div class="opinion"><p>"Enseñanza de calidad en todos los niveles."</p><span>Alumna</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="preguntas" class="faq">
+ <div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cómo sé en qué nivel empezar?</summary><p>Escribinos por WhatsApp y coordinamos una evaluación para ubicarte en el grupo justo.</p></details>
+  <details><summary>¿Cuánto cuesta la cuota?</summary><p>Consultanos por WhatsApp los aranceles 2026 y las promociones vigentes, incluido el descuento por hermanos.</p></details>
+  <details><summary>¿Qué material se usa?</summary><p>Dos libros por nivel, una guía complementaria y actividades extra preparadas por el equipo docente.</p></details>
+  <details><summary>¿Preparan para exámenes internacionales?</summary><p>Sí, acompañamos la preparación para rendir y certificar el nivel.</p></details>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="cta">
+   <h2>Inscripción 2026 abierta</h2>
+   <a class="btn" href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20reservar%20un%20lugar%20para%202026" target="_blank">Reservar por WhatsApp</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <div><b>BAEC</b>Buenos Aires English Centre</div>
+  <div><b>Dirección</b>Fray Cayetano Rodríguez 556, Flores, CABA</div>
+  <div><b>Contacto</b>4637-9789 · WhatsApp 11 2382-4193<br>baeccentre@gmail.com</div>
+  <div><b>Redes</b><a href="https://www.instagram.com/baeccentre/" target="_blank">Instagram</a> · <a href="https://www.facebook.com/Buenos-Aires-English-Centre-101425139904138/" target="_blank">Facebook</a></div>
+ </div>
+</footer>
+<a class="wa" href="https://wa.me/5491123824193?text=Hola%2C%20quiero%20info%20de%20BAEC" target="_blank">WhatsApp</a>
+</body>
+</html>
